@@ -1,0 +1,257 @@
+{
+ "what": "P57's own tree-positioned cat (before VLM shaping), reduced to what the Relate pose is compared with: each branch's fold turns, final direction, and area-weighted centre and area of its posed paper, in grid units.",
+ "source_sha256": {
+  "native_pose.json": "0d5d5b087fc7ee10449f0ea6b8b76daeef3867cf5384397663092ba68b50f64a",
+  "pose_report.json": "b513b51e17f13e1e9196749ed56b40f52f6eb219d2495611249587d430e58051"
+ },
+ "branches": {
+  "ear_left": {
+   "turns_degrees": [
+    153.475125
+   ],
+   "distal_direction": [
+    0.309975519,
+    -0.144543958,
+    0.939692621
+   ],
+   "centre": [
+    2.756294212,
+    -0.526871364,
+    0.877089478
+   ],
+   "paper": 14.0
+  },
+  "ear_right": {
+   "turns_degrees": [
+    -180.0,
+    180.0,
+    26.441077
+   ],
+   "distal_direction": [
+    0.309975519,
+    0.144543958,
+    0.939692621
+   ],
+   "centre": [
+    2.893270776,
+    -0.424203171,
+    0.829924158
+   ],
+   "paper": 7.0
+  },
+  "front_left_lower": {
+   "turns_degrees": [
+    -180.0,
+    180.0,
+    12.199082
+   ],
+   "distal_direction": [
+    -0.0,
+    -0.087155743,
+    -0.996194698
+   ],
+   "centre": [
+    1.709736165,
+    -1.353565133,
+    -1.787096807
+   ],
+   "paper": 4.0
+  },
+  "front_left_upper": {
+   "turns_degrees": [
+    -104.477512
+   ],
+   "distal_direction": [
+    0.0,
+    -0.5,
+    -0.866025404
+   ],
+   "centre": [
+    1.697722222,
+    -0.793305556,
+    -0.508020124
+   ],
+   "paper": 12.0
+  },
+  "front_right_lower": {
+   "turns_degrees": [
+    121.562145
+   ],
+   "distal_direction": [
+    -0.0,
+    0.087155743,
+    -0.996194698
+   ],
+   "centre": [
+    2.35,
+    0.610237893,
+    -2.021456619
+   ],
+   "paper": 8.0
+  },
+  "front_right_upper": {
+   "turns_degrees": [
+    -104.477512
+   ],
+   "distal_direction": [
+    -0.0,
+    0.5,
+    -0.866025404
+   ],
+   "centre": [
+    2.306222222,
+    -0.208666667,
+    -0.504604135
+   ],
+   "paper": 24.0
+  },
+  "head": {
+   "turns_degrees": [
+    -35.0
+   ],
+   "distal_direction": [
+    0.984807753,
+    0.0,
+    0.173648178
+   ],
+   "centre": [
+    3.475729251,
+    -0.5,
+    0.82260855
+   ],
+   "paper": 12.0
+  },
+  "hind_left_lower": {
+   "turns_degrees": [
+    -180.0,
+    180.0,
+    12.199082
+   ],
+   "distal_direction": [
+    -0.0,
+    -0.087155743,
+    -0.996194698
+   ],
+   "centre": [
+    -3.73184359,
+    -1.382735407,
+    -2.08247953
+   ],
+   "paper": 48.0
+  },
+  "hind_left_upper": {
+   "turns_degrees": [
+    -104.477512
+   ],
+   "distal_direction": [
+    0.0,
+    -0.5,
+    -0.866025404
+   ],
+   "centre": [
+    -3.685833333,
+    -0.842916667,
+    -0.593949089
+   ],
+   "paper": 48.0
+  },
+  "hind_right_lower": {
+   "turns_degrees": [
+    -180.0,
+    180.0,
+    12.199082
+   ],
+   "distal_direction": [
+    -0.0,
+    0.087155743,
+    -0.996194698
+   ],
+   "centre": [
+    -3.717576732,
+    0.365955268,
+    -1.891809657
+   ],
+   "paper": 12.0
+  },
+  "hind_right_upper": {
+   "turns_degrees": [
+    -104.477512
+   ],
+   "distal_direction": [
+    0.0,
+    0.5,
+    -0.866025404
+   ],
+   "centre": [
+    -3.692642857,
+    -0.201297619,
+    -0.5173677
+   ],
+   "paper": 28.0
+  },
+  "neck": {
+   "turns_degrees": [
+    45.0
+   ],
+   "distal_direction": [
+    0.707106781,
+    -0.0,
+    0.707106781
+   ],
+   "centre": [
+    2.373430382,
+    -0.511111111,
+    0.278741493
+   ],
+   "paper": 15.0
+  },
+  "spine": {
+   "turns_degrees": [
+    0.0
+   ],
+   "distal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "centre": [
+    -1.0,
+    -0.5,
+    0.0
+   ],
+   "paper": 144.0
+  },
+  "tail_base": {
+   "turns_degrees": [
+    -15.0
+   ],
+   "distal_direction": [
+    -0.965925826,
+    -0.0,
+    -0.258819045
+   ],
+   "centre": [
+    -5.386373215,
+    -0.502525253,
+    -0.34518879
+   ],
+   "paper": 132.0
+  },
+  "tail_tip": {
+   "turns_degrees": [
+    40.0
+   ],
+   "distal_direction": [
+    -0.906307787,
+    -0.0,
+    0.422618262
+   ],
+   "centre": [
+    -7.77774701,
+    -0.5,
+    -0.41077663
+   ],
+   "paper": 68.0
+  }
+ }
+}

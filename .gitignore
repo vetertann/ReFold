@@ -1,0 +1,7 @@
+out/
+*.relate
+__pycache__/
+.venv/
+.venv-engine/
+.env
+.DS_Store

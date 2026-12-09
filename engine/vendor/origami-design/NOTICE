@@ -1,0 +1,17 @@
+COrigami / origami-design Act I motion generator
+Copyright 2026 Google LLC
+Source: https://github.com/google-deepmind/origami-design
+Pinned upstream commit: ac6966e0628fec5a627ac6da1d67b655ff167d54
+
+scripts/optimize_act1_lm.py is copied without modification from this commit.
+It is licensed under Apache License, Version 2.0; the complete upstream LICENSE
+is retained alongside this notice, including its upstream Flat-Folder notice.
+
+This snapshot contains the complete mandatory source closure of the Act I
+motion generator used by ReFold. Runtime dependencies: NumPy and SciPy.
+The upstream optional bp_pipeline_flat_folder native package is not bundled.
+ReFold supplies Relate layer ranks when available; otherwise this generator
+uses its own signed-hinge estimate. No exact C++ layer-order lookup is claimed.
+
+This external optimizer produces sampled folding animations. It does not
+certify a continuous collision-free rigid folding motion.

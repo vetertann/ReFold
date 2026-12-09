@@ -1,0 +1,49 @@
+{
+  "schema": "p57.prompt_tree.v1",
+  "status": "tree_proposed",
+  "model_calls": 1,
+  "elapsed_seconds": 64.9498714999645,
+  "input_source": "user_text_only",
+  "reference_image_access": false,
+  "construction": "not_started",
+  "coverage": "model_reported_not_independently_proved",
+  "square_grid": 24,
+  "grid_units_per_semantic_unit": 1.0,
+  "prompt_sha256": "77af778b51abd4a3c51c5ddd97204a9c3ae614ebccb75a606c3b6865aed6744e",
+  "artifacts": {
+    "input": "input.json",
+    "tree": "../tree.json"
+  },
+  "model": "zai-org/GLM-5.4",
+  "usage": {
+    "completion_tokens": 2527,
+    "prompt_tokens": 883,
+    "total_tokens": 3410
+  },
+  "tree_sha256": "3b22adb9f4f0025e2781a11979579be28c640fef894b167634a55993942c151f",
+  "requested_parts": [
+    {
+      "prompt_quote": "cat",
+      "count": 1,
+      "branch_groups": [
+        [
+          "spine",
+          "neck",
+          "head",
+          "ear_left",
+          "ear_right",
+          "tail_base",
+          "tail_tip",
+          "hind_left_upper",
+          "hind_left_lower",
+          "hind_right_upper",
+          "hind_right_lower",
+          "front_left_upper",
+          "front_left_lower",
+          "front_right_upper",
+          "front_right_lower"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/google-deepmind/origami-design",
+  "commit": "ac6966e0628fec5a627ac6da1d67b655ff167d54",
+  "unmodified_files": {
+    "scripts/optimize_act1_lm.py": "c60eafae3f37f414ed5661cb1d60f7d0a673e4ac7eb7c42f6d351c406ea3d89e",
+    "LICENSE": "1a1b89819f3ebcf2eec1e8ea3e8207da23b6b6b454c6bd9462c17856605f25ad"
+  },
+  "runtime_dependencies": [
+    "numpy>=1.24.0",
+    "scipy>=1.11.0"
+  ],
+  "optional_not_bundled": [
+    "bp_pipeline_flat_folder"
+  ]
+}

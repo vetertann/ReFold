@@ -1,0 +1,159 @@
+{
+  "category": "reptile",
+  "children": [
+    {
+      "azimuth_angle": 0.0,
+      "elevation_angle": 0.0,
+      "end": "shoulders",
+      "length": 2.0,
+      "name": "body",
+      "start": "hips"
+    },
+    {
+      "azimuth_angle": 180.0,
+      "elevation_angle": 0.0,
+      "end": "tail",
+      "length": 1.6,
+      "name": "tail",
+      "start": "hips"
+    },
+    {
+      "azimuth_angle": -120.0,
+      "elevation_angle": 0.0,
+      "end": "rear_left_leg",
+      "length": 1.2,
+      "name": "rear_left_leg",
+      "start": "hips"
+    },
+    {
+      "azimuth_angle": 120.0,
+      "elevation_angle": 0.0,
+      "end": "rear_right_leg",
+      "length": 1.2,
+      "name": "rear_right_leg",
+      "start": "hips"
+    },
+    {
+      "azimuth_angle": 0.0,
+      "elevation_angle": 0.0,
+      "end": "head",
+      "length": 0.8,
+      "name": "head",
+      "start": "shoulders"
+    },
+    {
+      "azimuth_angle": -60.0,
+      "elevation_angle": 0.0,
+      "end": "front_left_leg",
+      "length": 1.2,
+      "name": "front_left_leg",
+      "start": "shoulders"
+    },
+    {
+      "azimuth_angle": 60.0,
+      "elevation_angle": 0.0,
+      "end": "front_right_leg",
+      "length": 1.2,
+      "name": "front_right_leg",
+      "start": "shoulders"
+    },
+    {
+      "azimuth_angle": -150.0,
+      "elevation_angle": 0.0,
+      "end": "rear_left_finger_1_tip",
+      "length": 0.4,
+      "name": "rear_left_finger_1",
+      "start": "rear_left_leg"
+    },
+    {
+      "azimuth_angle": -120.0,
+      "elevation_angle": 0.0,
+      "end": "rear_left_finger_2_tip",
+      "length": 0.4,
+      "name": "rear_left_finger_2",
+      "start": "rear_left_leg"
+    },
+    {
+      "azimuth_angle": -90.0,
+      "elevation_angle": 0.0,
+      "end": "rear_left_finger_3_tip",
+      "length": 0.4,
+      "name": "rear_left_finger_3",
+      "start": "rear_left_leg"
+    },
+    {
+      "azimuth_angle": 90.0,
+      "elevation_angle": 0.0,
+      "end": "rear_right_finger_1_tip",
+      "length": 0.4,
+      "name": "rear_right_finger_1",
+      "start": "rear_right_leg"
+    },
+    {
+      "azimuth_angle": 120.0,
+      "elevation_angle": 0.0,
+      "end": "rear_right_finger_2_tip",
+      "length": 0.4,
+      "name": "rear_right_finger_2",
+      "start": "rear_right_leg"
+    },
+    {
+      "azimuth_angle": 150.0,
+      "elevation_angle": 0.0,
+      "end": "rear_right_finger_3_tip",
+      "length": 0.4,
+      "name": "rear_right_finger_3",
+      "start": "rear_right_leg"
+    },
+    {
+      "azimuth_angle": -90.0,
+      "elevation_angle": 0.0,
+      "end": "front_left_finger_1_tip",
+      "length": 0.4,
+      "name": "front_left_finger_1",
+      "start": "front_left_leg"
+    },
+    {
+      "azimuth_angle": -60.0,
+      "elevation_angle": 0.0,
+      "end": "front_left_finger_2_tip",
+      "length": 0.4,
+      "name": "front_left_finger_2",
+      "start": "front_left_leg"
+    },
+    {
+      "azimuth_angle": -30.0,
+      "elevation_angle": 0.0,
+      "end": "front_left_finger_3_tip",
+      "length": 0.4,
+      "name": "front_left_finger_3",
+      "start": "front_left_leg"
+    },
+    {
+      "azimuth_angle": 30.0,
+      "elevation_angle": 0.0,
+      "end": "front_right_finger_1_tip",
+      "length": 0.4,
+      "name": "front_right_finger_1",
+      "start": "front_right_leg"
+    },
+    {
+      "azimuth_angle": 60.0,
+      "elevation_angle": 0.0,
+      "end": "front_right_finger_2_tip",
+      "length": 0.4,
+      "name": "front_right_finger_2",
+      "start": "front_right_leg"
+    },
+    {
+      "azimuth_angle": 90.0,
+      "elevation_angle": 0.0,
+      "end": "front_right_finger_3_tip",
+      "length": 0.4,
+      "name": "front_right_finger_3",
+      "start": "front_right_leg"
+    }
+  ],
+  "name": "Moorish gecko",
+  "root": "hips"
+}

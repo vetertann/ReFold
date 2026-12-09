@@ -1,0 +1,3450 @@
+{
+  "method": "native full-square two-bank contour-track packing v1",
+  "quantization": {
+    "semantic_units_per_grid": "1/5",
+    "policy": "nearest integer only within 1e-9 grid units",
+    "grid_cap": 128
+  },
+  "packing": {
+    "grid_size": 24,
+    "segments": [
+      {
+        "p1": [
+          "0",
+          "0"
+        ],
+        "p2": [
+          "0",
+          "24"
+        ],
+        "role": "boundary"
+      },
+      {
+        "p1": [
+          "0",
+          "0"
+        ],
+        "p2": [
+          "24",
+          "0"
+        ],
+        "role": "boundary"
+      },
+      {
+        "p1": [
+          "0",
+          "24"
+        ],
+        "p2": [
+          "24",
+          "24"
+        ],
+        "role": "boundary"
+      },
+      {
+        "p1": [
+          "4",
+          "0"
+        ],
+        "p2": [
+          "4",
+          "4"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "4",
+          "4"
+        ],
+        "p2": [
+          "4",
+          "24"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "4",
+          "4"
+        ],
+        "p2": [
+          "8",
+          "0"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "4",
+          "4"
+        ],
+        "p2": [
+          "9",
+          "9"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "4",
+          "4"
+        ],
+        "p2": [
+          "14",
+          "4"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "9",
+          "9"
+        ],
+        "p2": [
+          "9",
+          "24"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "9",
+          "9"
+        ],
+        "p2": [
+          "14",
+          "4"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "10",
+          "0"
+        ],
+        "p2": [
+          "14",
+          "4"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "14",
+          "0"
+        ],
+        "p2": [
+          "14",
+          "4"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "14",
+          "4"
+        ],
+        "p2": [
+          "14",
+          "24"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "15",
+          "0"
+        ],
+        "p2": [
+          "15",
+          "24"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "16",
+          "0"
+        ],
+        "p2": [
+          "16",
+          "24"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "17",
+          "0"
+        ],
+        "p2": [
+          "17",
+          "24"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "18",
+          "0"
+        ],
+        "p2": [
+          "18",
+          "24"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "19",
+          "0"
+        ],
+        "p2": [
+          "19",
+          "24"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "20",
+          "0"
+        ],
+        "p2": [
+          "20",
+          "4"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "20",
+          "4"
+        ],
+        "p2": [
+          "20",
+          "12"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "20",
+          "4"
+        ],
+        "p2": [
+          "24",
+          "0"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "20",
+          "4"
+        ],
+        "p2": [
+          "24",
+          "4"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "20",
+          "4"
+        ],
+        "p2": [
+          "24",
+          "8"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "20",
+          "12"
+        ],
+        "p2": [
+          "20",
+          "24"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "20",
+          "12"
+        ],
+        "p2": [
+          "23",
+          "15"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "20",
+          "12"
+        ],
+        "p2": [
+          "24",
+          "8"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "20",
+          "12"
+        ],
+        "p2": [
+          "24",
+          "12"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "21",
+          "13"
+        ],
+        "p2": [
+          "21",
+          "17"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "21",
+          "13"
+        ],
+        "p2": [
+          "24",
+          "13"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "21",
+          "17"
+        ],
+        "p2": [
+          "21",
+          "24"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "21",
+          "17"
+        ],
+        "p2": [
+          "22",
+          "18"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "21",
+          "17"
+        ],
+        "p2": [
+          "23",
+          "15"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "21",
+          "17"
+        ],
+        "p2": [
+          "23",
+          "17"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "22",
+          "18"
+        ],
+        "p2": [
+          "22",
+          "24"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "22",
+          "18"
+        ],
+        "p2": [
+          "23",
+          "17"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "23",
+          "15"
+        ],
+        "p2": [
+          "24",
+          "15"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "23",
+          "17"
+        ],
+        "p2": [
+          "23",
+          "24"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "23",
+          "17"
+        ],
+        "p2": [
+          "24",
+          "17"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "23",
+          "17"
+        ],
+        "p2": [
+          "24",
+          "18"
+        ],
+        "role": "ridge"
+      },
+      {
+        "p1": [
+          "24",
+          "0"
+        ],
+        "p2": [
+          "24",
+          "24"
+        ],
+        "role": "boundary"
+      }
+    ],
+    "recovery": {
+      "method": "native full-square two-bank contour-track packing v1",
+      "construction_family": "native_contour_wrap_v1",
+      "chart_version": "native_contour_wrap_v1",
+      "source_tree": {
+        "name": "cat",
+        "category": "quadruped_mammal",
+        "root": "body_rear",
+        "children": [
+          {
+            "name": "spine",
+            "start": "body_rear",
+            "end": "body_front",
+            "length": 1.2
+          },
+          {
+            "name": "neck",
+            "start": "body_front",
+            "end": "head_base",
+            "length": 0.2
+          },
+          {
+            "name": "head",
+            "start": "head_base",
+            "end": "muzzle",
+            "length": 0.4
+          },
+          {
+            "name": "ear_left",
+            "start": "head_base",
+            "end": "ear_left_tip",
+            "length": 0.2
+          },
+          {
+            "name": "ear_right",
+            "start": "head_base",
+            "end": "ear_right_tip",
+            "length": 0.2
+          },
+          {
+            "name": "tail_base",
+            "start": "body_rear",
+            "end": "tail_tip",
+            "length": 1
+          },
+          {
+            "name": "hind_left_upper",
+            "start": "body_rear",
+            "end": "hind_left_paw",
+            "length": 0.8
+          },
+          {
+            "name": "hind_right_upper",
+            "start": "body_rear",
+            "end": "hind_right_paw",
+            "length": 0.8
+          },
+          {
+            "name": "front_left_upper",
+            "start": "body_front",
+            "end": "front_left_paw",
+            "length": 0.8
+          },
+          {
+            "name": "front_right_upper",
+            "start": "body_front",
+            "end": "front_right_paw",
+            "length": 0.8
+          }
+        ]
+      },
+      "source_to_grid_scale": 5,
+      "construction_root": "body_rear",
+      "joint_levels": {
+        "body_rear": 0,
+        "body_front": 6,
+        "head_base": 7
+      },
+      "internal_edge_allocations": [
+        {
+          "branch": "hind_left_upper",
+          "start": "body_rear",
+          "end": "hind_left_paw",
+          "requested_length": 0.8,
+          "grid_length": 4,
+          "parent_joint": "body_rear",
+          "kind": "flap",
+          "outer_rect": [
+            0,
+            0,
+            4,
+            24
+          ],
+          "owned_rectangles": [
+            [
+              0,
+              0,
+              4,
+              24
+            ]
+          ],
+          "root_sides": [
+            {
+              "joint": "body_rear",
+              "p1": [
+                "4",
+                "0"
+              ],
+              "p2": [
+                "4",
+                "4"
+              ]
+            },
+            {
+              "joint": "body_rear",
+              "p1": [
+                "4",
+                "4"
+              ],
+              "p2": [
+                "4",
+                "24"
+              ]
+            }
+          ],
+          "free_sides": [
+            {
+              "p1": [
+                "0",
+                "0"
+              ],
+              "p2": [
+                "0",
+                "24"
+              ]
+            },
+            {
+              "p1": [
+                "0",
+                "0"
+              ],
+              "p2": [
+                "4",
+                "0"
+              ]
+            },
+            {
+              "p1": [
+                "0",
+                "24"
+              ],
+              "p2": [
+                "4",
+                "24"
+              ]
+            }
+          ]
+        },
+        {
+          "branch": "hind_right_upper",
+          "start": "body_rear",
+          "end": "hind_right_paw",
+          "requested_length": 0.8,
+          "grid_length": 4,
+          "parent_joint": "body_rear",
+          "kind": "flap",
+          "outer_rect": [
+            4,
+            0,
+            14,
+            4
+          ],
+          "owned_rectangles": [
+            [
+              4,
+              0,
+              14,
+              4
+            ]
+          ],
+          "root_sides": [
+            {
+              "joint": "body_rear",
+              "p1": [
+                "4",
+                "0"
+              ],
+              "p2": [
+                "4",
+                "4"
+              ]
+            },
+            {
+              "joint": "body_rear",
+              "p1": [
+                "14",
+                "0"
+              ],
+              "p2": [
+                "14",
+                "4"
+              ]
+            },
+            {
+              "joint": "body_rear",
+              "p1": [
+                "4",
+                "4"
+              ],
+              "p2": [
+                "14",
+                "4"
+              ]
+            }
+          ],
+          "free_sides": [
+            {
+              "p1": [
+                "4",
+                "0"
+              ],
+              "p2": [
+                "14",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "branch": "tail_base",
+          "start": "body_rear",
+          "end": "tail_tip",
+          "requested_length": 1,
+          "grid_length": 5,
+          "parent_joint": "body_rear",
+          "kind": "flap",
+          "outer_rect": [
+            4,
+            4,
+            14,
+            24
+          ],
+          "owned_rectangles": [
+            [
+              4,
+              4,
+              14,
+              24
+            ]
+          ],
+          "root_sides": [
+            {
+              "joint": "body_rear",
+              "p1": [
+                "4",
+                "4"
+              ],
+              "p2": [
+                "4",
+                "24"
+              ]
+            },
+            {
+              "joint": "body_rear",
+              "p1": [
+                "4",
+                "4"
+              ],
+              "p2": [
+                "14",
+                "4"
+              ]
+            },
+            {
+              "joint": "body_rear",
+              "p1": [
+                "14",
+                "4"
+              ],
+              "p2": [
+                "14",
+                "24"
+              ]
+            }
+          ],
+          "free_sides": [
+            {
+              "p1": [
+                "4",
+                "24"
+              ],
+              "p2": [
+                "14",
+                "24"
+              ]
+            }
+          ]
+        },
+        {
+          "branch": "spine",
+          "start": "body_rear",
+          "end": "body_front",
+          "requested_length": 1.2,
+          "grid_length": 6,
+          "parent_joint": "body_rear",
+          "kind": "river",
+          "outer_rect": [
+            14,
+            0,
+            24,
+            24
+          ],
+          "owned_rectangles": [
+            [
+              14,
+              0,
+              20,
+              24
+            ]
+          ],
+          "child_joint": "body_front",
+          "inner_rect": [
+            20,
+            0,
+            24,
+            24
+          ],
+          "root_sides": [
+            {
+              "joint": "body_front",
+              "p1": [
+                "20",
+                "0"
+              ],
+              "p2": [
+                "20",
+                "4"
+              ]
+            },
+            {
+              "joint": "body_front",
+              "p1": [
+                "20",
+                "4"
+              ],
+              "p2": [
+                "20",
+                "12"
+              ]
+            },
+            {
+              "joint": "body_front",
+              "p1": [
+                "20",
+                "12"
+              ],
+              "p2": [
+                "20",
+                "24"
+              ]
+            },
+            {
+              "joint": "body_rear",
+              "p1": [
+                "14",
+                "0"
+              ],
+              "p2": [
+                "14",
+                "4"
+              ]
+            },
+            {
+              "joint": "body_rear",
+              "p1": [
+                "14",
+                "4"
+              ],
+              "p2": [
+                "14",
+                "24"
+              ]
+            }
+          ],
+          "free_sides": [
+            {
+              "p1": [
+                "14",
+                "0"
+              ],
+              "p2": [
+                "20",
+                "0"
+              ]
+            },
+            {
+              "p1": [
+                "14",
+                "24"
+              ],
+              "p2": [
+                "20",
+                "24"
+              ]
+            }
+          ],
+          "contour_tracks": [
+            {
+              "level": 0,
+              "rectangles": [
+                [
+                  14,
+                  0,
+                  15,
+                  24
+                ]
+              ],
+              "unit_cells": 24
+            },
+            {
+              "level": 1,
+              "rectangles": [
+                [
+                  15,
+                  0,
+                  16,
+                  24
+                ]
+              ],
+              "unit_cells": 24
+            },
+            {
+              "level": 2,
+              "rectangles": [
+                [
+                  16,
+                  0,
+                  17,
+                  24
+                ]
+              ],
+              "unit_cells": 24
+            },
+            {
+              "level": 3,
+              "rectangles": [
+                [
+                  17,
+                  0,
+                  18,
+                  24
+                ]
+              ],
+              "unit_cells": 24
+            },
+            {
+              "level": 4,
+              "rectangles": [
+                [
+                  18,
+                  0,
+                  19,
+                  24
+                ]
+              ],
+              "unit_cells": 24
+            },
+            {
+              "level": 5,
+              "rectangles": [
+                [
+                  19,
+                  0,
+                  20,
+                  24
+                ]
+              ],
+              "unit_cells": 24
+            }
+          ]
+        },
+        {
+          "branch": "front_left_upper",
+          "start": "body_front",
+          "end": "front_left_paw",
+          "requested_length": 0.8,
+          "grid_length": 4,
+          "parent_joint": "body_front",
+          "kind": "flap",
+          "outer_rect": [
+            20,
+            0,
+            24,
+            4
+          ],
+          "owned_rectangles": [
+            [
+              20,
+              0,
+              24,
+              4
+            ]
+          ],
+          "root_sides": [
+            {
+              "joint": "body_front",
+              "p1": [
+                "20",
+                "4"
+              ],
+              "p2": [
+                "24",
+                "4"
+              ]
+            },
+            {
+              "joint": "body_front",
+              "p1": [
+                "20",
+                "0"
+              ],
+              "p2": [
+                "20",
+                "4"
+              ]
+            }
+          ],
+          "free_sides": [
+            {
+              "p1": [
+                "24",
+                "0"
+              ],
+              "p2": [
+                "24",
+                "4"
+              ]
+            },
+            {
+              "p1": [
+                "20",
+                "0"
+              ],
+              "p2": [
+                "24",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "branch": "front_right_upper",
+          "start": "body_front",
+          "end": "front_right_paw",
+          "requested_length": 0.8,
+          "grid_length": 4,
+          "parent_joint": "body_front",
+          "kind": "flap",
+          "outer_rect": [
+            20,
+            4,
+            24,
+            12
+          ],
+          "owned_rectangles": [
+            [
+              20,
+              4,
+              24,
+              12
+            ]
+          ],
+          "root_sides": [
+            {
+              "joint": "body_front",
+              "p1": [
+                "20",
+                "4"
+              ],
+              "p2": [
+                "24",
+                "4"
+              ]
+            },
+            {
+              "joint": "body_front",
+              "p1": [
+                "20",
+                "12"
+              ],
+              "p2": [
+                "24",
+                "12"
+              ]
+            },
+            {
+              "joint": "body_front",
+              "p1": [
+                "20",
+                "4"
+              ],
+              "p2": [
+                "20",
+                "12"
+              ]
+            }
+          ],
+          "free_sides": [
+            {
+              "p1": [
+                "24",
+                "4"
+              ],
+              "p2": [
+                "24",
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "branch": "neck",
+          "start": "body_front",
+          "end": "head_base",
+          "requested_length": 0.2,
+          "grid_length": 1,
+          "parent_joint": "body_front",
+          "kind": "river",
+          "outer_rect": [
+            20,
+            12,
+            24,
+            24
+          ],
+          "owned_rectangles": [
+            [
+              20,
+              12,
+              24,
+              13
+            ],
+            [
+              20,
+              13,
+              21,
+              24
+            ]
+          ],
+          "child_joint": "head_base",
+          "inner_rect": [
+            21,
+            13,
+            24,
+            24
+          ],
+          "root_sides": [
+            {
+              "joint": "body_front",
+              "p1": [
+                "20",
+                "12"
+              ],
+              "p2": [
+                "24",
+                "12"
+              ]
+            },
+            {
+              "joint": "body_front",
+              "p1": [
+                "20",
+                "12"
+              ],
+              "p2": [
+                "20",
+                "24"
+              ]
+            },
+            {
+              "joint": "head_base",
+              "p1": [
+                "21",
+                "17"
+              ],
+              "p2": [
+                "21",
+                "24"
+              ]
+            },
+            {
+              "joint": "head_base",
+              "p1": [
+                "21",
+                "13"
+              ],
+              "p2": [
+                "24",
+                "13"
+              ]
+            },
+            {
+              "joint": "head_base",
+              "p1": [
+                "21",
+                "13"
+              ],
+              "p2": [
+                "21",
+                "17"
+              ]
+            }
+          ],
+          "free_sides": [
+            {
+              "p1": [
+                "24",
+                "12"
+              ],
+              "p2": [
+                "24",
+                "13"
+              ]
+            },
+            {
+              "p1": [
+                "20",
+                "24"
+              ],
+              "p2": [
+                "21",
+                "24"
+              ]
+            }
+          ],
+          "contour_tracks": [
+            {
+              "level": 0,
+              "rectangles": [
+                [
+                  20,
+                  12,
+                  24,
+                  13
+                ],
+                [
+                  20,
+                  13,
+                  21,
+                  24
+                ]
+              ],
+              "unit_cells": 15
+            }
+          ]
+        },
+        {
+          "branch": "head",
+          "start": "head_base",
+          "end": "muzzle",
+          "requested_length": 0.4,
+          "grid_length": 2,
+          "parent_joint": "head_base",
+          "kind": "flap",
+          "outer_rect": [
+            21,
+            13,
+            24,
+            17
+          ],
+          "owned_rectangles": [
+            [
+              21,
+              13,
+              24,
+              17
+            ]
+          ],
+          "root_sides": [
+            {
+              "joint": "head_base",
+              "p1": [
+                "21",
+                "17"
+              ],
+              "p2": [
+                "23",
+                "17"
+              ]
+            },
+            {
+              "joint": "head_base",
+              "p1": [
+                "23",
+                "17"
+              ],
+              "p2": [
+                "24",
+                "17"
+              ]
+            },
+            {
+              "joint": "head_base",
+              "p1": [
+                "21",
+                "13"
+              ],
+              "p2": [
+                "24",
+                "13"
+              ]
+            },
+            {
+              "joint": "head_base",
+              "p1": [
+                "21",
+                "13"
+              ],
+              "p2": [
+                "21",
+                "17"
+              ]
+            }
+          ],
+          "free_sides": [
+            {
+              "p1": [
+                "24",
+                "13"
+              ],
+              "p2": [
+                "24",
+                "17"
+              ]
+            }
+          ]
+        },
+        {
+          "branch": "ear_left",
+          "start": "head_base",
+          "end": "ear_left_tip",
+          "requested_length": 0.2,
+          "grid_length": 1,
+          "parent_joint": "head_base",
+          "kind": "flap",
+          "outer_rect": [
+            21,
+            17,
+            23,
+            24
+          ],
+          "owned_rectangles": [
+            [
+              21,
+              17,
+              23,
+              24
+            ]
+          ],
+          "root_sides": [
+            {
+              "joint": "head_base",
+              "p1": [
+                "23",
+                "17"
+              ],
+              "p2": [
+                "23",
+                "24"
+              ]
+            },
+            {
+              "joint": "head_base",
+              "p1": [
+                "21",
+                "17"
+              ],
+              "p2": [
+                "23",
+                "17"
+              ]
+            },
+            {
+              "joint": "head_base",
+              "p1": [
+                "21",
+                "17"
+              ],
+              "p2": [
+                "21",
+                "24"
+              ]
+            }
+          ],
+          "free_sides": [
+            {
+              "p1": [
+                "21",
+                "24"
+              ],
+              "p2": [
+                "23",
+                "24"
+              ]
+            }
+          ]
+        },
+        {
+          "branch": "ear_right",
+          "start": "head_base",
+          "end": "ear_right_tip",
+          "requested_length": 0.2,
+          "grid_length": 1,
+          "parent_joint": "head_base",
+          "kind": "flap",
+          "outer_rect": [
+            23,
+            17,
+            24,
+            24
+          ],
+          "owned_rectangles": [
+            [
+              23,
+              17,
+              24,
+              24
+            ]
+          ],
+          "root_sides": [
+            {
+              "joint": "head_base",
+              "p1": [
+                "23",
+                "17"
+              ],
+              "p2": [
+                "23",
+                "24"
+              ]
+            },
+            {
+              "joint": "head_base",
+              "p1": [
+                "23",
+                "17"
+              ],
+              "p2": [
+                "24",
+                "17"
+              ]
+            }
+          ],
+          "free_sides": [
+            {
+              "p1": [
+                "24",
+                "17"
+              ],
+              "p2": [
+                "24",
+                "24"
+              ]
+            },
+            {
+              "p1": [
+                "23",
+                "24"
+              ],
+              "p2": [
+                "24",
+                "24"
+              ]
+            }
+          ]
+        }
+      ],
+      "native_contour_track_sources": [
+        {
+          "branch": "spine",
+          "level": 1,
+          "p1": [
+            "15",
+            "0"
+          ],
+          "p2": [
+            "15",
+            "24"
+          ],
+          "role": "hinge"
+        },
+        {
+          "branch": "spine",
+          "level": 2,
+          "p1": [
+            "16",
+            "0"
+          ],
+          "p2": [
+            "16",
+            "24"
+          ],
+          "role": "hinge"
+        },
+        {
+          "branch": "spine",
+          "level": 3,
+          "p1": [
+            "17",
+            "0"
+          ],
+          "p2": [
+            "17",
+            "24"
+          ],
+          "role": "hinge"
+        },
+        {
+          "branch": "spine",
+          "level": 4,
+          "p1": [
+            "18",
+            "0"
+          ],
+          "p2": [
+            "18",
+            "24"
+          ],
+          "role": "hinge"
+        },
+        {
+          "branch": "spine",
+          "level": 5,
+          "p1": [
+            "19",
+            "0"
+          ],
+          "p2": [
+            "19",
+            "24"
+          ],
+          "role": "hinge"
+        }
+      ],
+      "owner_pair_hinge_sources": [
+        {
+          "joint": "body_front",
+          "branches": [
+            "front_left_upper",
+            "front_right_upper"
+          ],
+          "p1": [
+            "20",
+            "4"
+          ],
+          "p2": [
+            "24",
+            "4"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "body_front",
+          "branches": [
+            "front_left_upper",
+            "spine"
+          ],
+          "p1": [
+            "20",
+            "0"
+          ],
+          "p2": [
+            "20",
+            "4"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "body_front",
+          "branches": [
+            "front_right_upper",
+            "neck"
+          ],
+          "p1": [
+            "20",
+            "12"
+          ],
+          "p2": [
+            "24",
+            "12"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "body_front",
+          "branches": [
+            "front_right_upper",
+            "spine"
+          ],
+          "p1": [
+            "20",
+            "4"
+          ],
+          "p2": [
+            "20",
+            "12"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "body_front",
+          "branches": [
+            "neck",
+            "spine"
+          ],
+          "p1": [
+            "20",
+            "12"
+          ],
+          "p2": [
+            "20",
+            "24"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "body_rear",
+          "branches": [
+            "hind_left_upper",
+            "hind_right_upper"
+          ],
+          "p1": [
+            "4",
+            "0"
+          ],
+          "p2": [
+            "4",
+            "4"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "body_rear",
+          "branches": [
+            "hind_left_upper",
+            "tail_base"
+          ],
+          "p1": [
+            "4",
+            "4"
+          ],
+          "p2": [
+            "4",
+            "24"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "body_rear",
+          "branches": [
+            "hind_right_upper",
+            "spine"
+          ],
+          "p1": [
+            "14",
+            "0"
+          ],
+          "p2": [
+            "14",
+            "4"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "body_rear",
+          "branches": [
+            "hind_right_upper",
+            "tail_base"
+          ],
+          "p1": [
+            "4",
+            "4"
+          ],
+          "p2": [
+            "14",
+            "4"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "body_rear",
+          "branches": [
+            "spine",
+            "tail_base"
+          ],
+          "p1": [
+            "14",
+            "4"
+          ],
+          "p2": [
+            "14",
+            "24"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "head_base",
+          "branches": [
+            "ear_left",
+            "ear_right"
+          ],
+          "p1": [
+            "23",
+            "17"
+          ],
+          "p2": [
+            "23",
+            "24"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "head_base",
+          "branches": [
+            "ear_left",
+            "head"
+          ],
+          "p1": [
+            "21",
+            "17"
+          ],
+          "p2": [
+            "23",
+            "17"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "head_base",
+          "branches": [
+            "ear_left",
+            "neck"
+          ],
+          "p1": [
+            "21",
+            "17"
+          ],
+          "p2": [
+            "21",
+            "24"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "head_base",
+          "branches": [
+            "ear_right",
+            "head"
+          ],
+          "p1": [
+            "23",
+            "17"
+          ],
+          "p2": [
+            "24",
+            "17"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "head_base",
+          "branches": [
+            "head",
+            "neck"
+          ],
+          "p1": [
+            "21",
+            "13"
+          ],
+          "p2": [
+            "24",
+            "13"
+          ],
+          "role": "hinge"
+        },
+        {
+          "joint": "head_base",
+          "branches": [
+            "head",
+            "neck"
+          ],
+          "p1": [
+            "21",
+            "13"
+          ],
+          "p2": [
+            "21",
+            "17"
+          ],
+          "role": "hinge"
+        }
+      ],
+      "native_hinge_activity": [
+        {
+          "p1": [
+            "15",
+            "0"
+          ],
+          "p2": [
+            "15",
+            "24"
+          ],
+          "activity": "inactive",
+          "reason": "longitudinal_track_boundary",
+          "branch": "spine",
+          "level": 1
+        },
+        {
+          "p1": [
+            "16",
+            "0"
+          ],
+          "p2": [
+            "16",
+            "24"
+          ],
+          "activity": "inactive",
+          "reason": "longitudinal_track_boundary",
+          "branch": "spine",
+          "level": 2
+        },
+        {
+          "p1": [
+            "17",
+            "0"
+          ],
+          "p2": [
+            "17",
+            "24"
+          ],
+          "activity": "inactive",
+          "reason": "longitudinal_track_boundary",
+          "branch": "spine",
+          "level": 3
+        },
+        {
+          "p1": [
+            "18",
+            "0"
+          ],
+          "p2": [
+            "18",
+            "24"
+          ],
+          "activity": "inactive",
+          "reason": "longitudinal_track_boundary",
+          "branch": "spine",
+          "level": 4
+        },
+        {
+          "p1": [
+            "19",
+            "0"
+          ],
+          "p2": [
+            "19",
+            "24"
+          ],
+          "activity": "inactive",
+          "reason": "longitudinal_track_boundary",
+          "branch": "spine",
+          "level": 5
+        }
+      ],
+      "options": {
+        "allow_native_contour_wrap": true,
+        "square_grid_size": 24,
+        "max_search_states": 10000000,
+        "shared_strip_joints": true
+      },
+      "search": {
+        "charged_work": 2044466,
+        "work_limit": 10000000
+      },
+      "allocation_root_joint": "body_rear",
+      "allocation_cut_policy": "legacy_fine",
+      "allocation_cut_domain": "fine",
+      "square_size_prefilter": {
+        "schema": "p57.contour_square_necessary_bounds.v1",
+        "status": "NOT_EXCLUDED",
+        "square_grid_size": 24,
+        "bounds": [
+          {
+            "rule": "disjoint_original_owner_area",
+            "minimum_grid_size": 12,
+            "required_area_grid_squared": 132,
+            "owners": [
+              {
+                "branch": "spine",
+                "minimum_area_grid_squared": 36
+              },
+              {
+                "branch": "neck",
+                "minimum_area_grid_squared": 1
+              },
+              {
+                "branch": "head",
+                "minimum_area_grid_squared": 4
+              },
+              {
+                "branch": "ear_left",
+                "minimum_area_grid_squared": 1
+              },
+              {
+                "branch": "ear_right",
+                "minimum_area_grid_squared": 1
+              },
+              {
+                "branch": "tail_base",
+                "minimum_area_grid_squared": 25
+              },
+              {
+                "branch": "hind_left_upper",
+                "minimum_area_grid_squared": 16
+              },
+              {
+                "branch": "hind_right_upper",
+                "minimum_area_grid_squared": 16
+              },
+              {
+                "branch": "front_left_upper",
+                "minimum_area_grid_squared": 16
+              },
+              {
+                "branch": "front_right_upper",
+                "minimum_area_grid_squared": 16
+              }
+            ]
+          },
+          {
+            "rule": "terminal_rectangle_axis_depth",
+            "minimum_grid_size": 5,
+            "branches": [
+              "tail_base"
+            ],
+            "grid_depths": [
+              5
+            ]
+          },
+          {
+            "rule": "two_disjoint_terminal_rectangle_spans",
+            "minimum_grid_size": 9,
+            "branches": [
+              "tail_base",
+              "front_left_upper"
+            ],
+            "grid_depths": [
+              5,
+              4
+            ]
+          },
+          {
+            "rule": "native_axial_tree_metric_diameter",
+            "minimum_grid_size": 15,
+            "endpoints": [
+              "tail_tip",
+              "front_left_paw"
+            ],
+            "branches": [
+              "tail_base",
+              "spine",
+              "front_left_upper"
+            ],
+            "scope": "complete native axial-front tree map on an uncut square",
+            "sufficiency_claim": false
+          }
+        ],
+        "failed_bounds": [],
+        "minimum_grid_size": 15,
+        "scope": "REAL terminal rectangles, connected offset collars and full-square root strips",
+        "sufficiency_claim": false
+      },
+      "terminal_group_fit_diagnostics": {
+        "groups_checked": 10162,
+        "span_rejections": 2633,
+        "area_rejections": 473,
+        "scope": "current allocator invocation; local cache rebuilt on resume",
+        "rule": "disjoint REAL terminal rectangles: every span>=depth and pocket area>=sum(depth\u00b2)"
+      },
+      "semantic_target_context": {
+        "schema": "semantic_target_mapping.v1",
+        "detailed_target": {
+          "name": "cat",
+          "category": "quadruped_mammal",
+          "root": "body_rear",
+          "children": [
+            {
+              "name": "spine",
+              "start": "body_rear",
+              "end": "body_front",
+              "length": 1.2,
+              "azimuth_angle": 0.0,
+              "elevation_angle": 0.0
+            },
+            {
+              "name": "neck",
+              "start": "body_front",
+              "end": "head_base",
+              "length": 0.2,
+              "azimuth_angle": 0.0,
+              "elevation_angle": 45.0
+            },
+            {
+              "name": "head",
+              "start": "head_base",
+              "end": "muzzle",
+              "length": 0.4,
+              "azimuth_angle": 0.0,
+              "elevation_angle": 10.0
+            },
+            {
+              "name": "ear_left",
+              "start": "head_base",
+              "end": "ear_left_tip",
+              "length": 0.2,
+              "azimuth_angle": -25.0,
+              "elevation_angle": 70.0
+            },
+            {
+              "name": "ear_right",
+              "start": "head_base",
+              "end": "ear_right_tip",
+              "length": 0.2,
+              "azimuth_angle": 25.0,
+              "elevation_angle": 70.0
+            },
+            {
+              "name": "tail_base",
+              "start": "body_rear",
+              "end": "tail_mid",
+              "length": 0.6,
+              "azimuth_angle": 180.0,
+              "elevation_angle": -15.0
+            },
+            {
+              "name": "tail_tip",
+              "start": "tail_mid",
+              "end": "tail_tip",
+              "length": 0.4,
+              "azimuth_angle": 180.0,
+              "elevation_angle": 25.0
+            },
+            {
+              "name": "hind_left_upper",
+              "start": "body_rear",
+              "end": "hind_left_knee",
+              "length": 0.4,
+              "azimuth_angle": -90.0,
+              "elevation_angle": -60.0
+            },
+            {
+              "name": "hind_left_lower",
+              "start": "hind_left_knee",
+              "end": "hind_left_paw",
+              "length": 0.4,
+              "azimuth_angle": -90.0,
+              "elevation_angle": -85.0
+            },
+            {
+              "name": "hind_right_upper",
+              "start": "body_rear",
+              "end": "hind_right_knee",
+              "length": 0.4,
+              "azimuth_angle": 90.0,
+              "elevation_angle": -60.0
+            },
+            {
+              "name": "hind_right_lower",
+              "start": "hind_right_knee",
+              "end": "hind_right_paw",
+              "length": 0.4,
+              "azimuth_angle": 90.0,
+              "elevation_angle": -85.0
+            },
+            {
+              "name": "front_left_upper",
+              "start": "body_front",
+              "end": "front_left_knee",
+              "length": 0.4,
+              "azimuth_angle": -90.0,
+              "elevation_angle": -60.0
+            },
+            {
+              "name": "front_left_lower",
+              "start": "front_left_knee",
+              "end": "front_left_paw",
+              "length": 0.4,
+              "azimuth_angle": -90.0,
+              "elevation_angle": -85.0
+            },
+            {
+              "name": "front_right_upper",
+              "start": "body_front",
+              "end": "front_right_knee",
+              "length": 0.4,
+              "azimuth_angle": 90.0,
+              "elevation_angle": -60.0
+            },
+            {
+              "name": "front_right_lower",
+              "start": "front_right_knee",
+              "end": "front_right_paw",
+              "length": 0.4,
+              "azimuth_angle": 90.0,
+              "elevation_angle": -85.0
+            }
+          ]
+        },
+        "chain_mapping": [
+          {
+            "old_metric": {
+              "name": "spine",
+              "start": "body_rear",
+              "end": "body_front",
+              "length": 1.2
+            },
+            "ordered_segments": [
+              {
+                "segment": "spine",
+                "start": "body_rear",
+                "end": "body_front",
+                "length": 1.2,
+                "path_interval": [
+                  "0",
+                  "6/5"
+                ]
+              }
+            ],
+            "internal_nodes": [],
+            "length_sum": "6/5",
+            "adjacent_bends": []
+          },
+          {
+            "old_metric": {
+              "name": "neck",
+              "start": "body_front",
+              "end": "head_base",
+              "length": 0.2
+            },
+            "ordered_segments": [
+              {
+                "segment": "neck",
+                "start": "body_front",
+                "end": "head_base",
+                "length": 0.2,
+                "path_interval": [
+                  "0",
+                  "1/5"
+                ]
+              }
+            ],
+            "internal_nodes": [],
+            "length_sum": "1/5",
+            "adjacent_bends": []
+          },
+          {
+            "old_metric": {
+              "name": "head",
+              "start": "head_base",
+              "end": "muzzle",
+              "length": 0.4
+            },
+            "ordered_segments": [
+              {
+                "segment": "head",
+                "start": "head_base",
+                "end": "muzzle",
+                "length": 0.4,
+                "path_interval": [
+                  "0",
+                  "2/5"
+                ]
+              }
+            ],
+            "internal_nodes": [],
+            "length_sum": "2/5",
+            "adjacent_bends": []
+          },
+          {
+            "old_metric": {
+              "name": "ear_left",
+              "start": "head_base",
+              "end": "ear_left_tip",
+              "length": 0.2
+            },
+            "ordered_segments": [
+              {
+                "segment": "ear_left",
+                "start": "head_base",
+                "end": "ear_left_tip",
+                "length": 0.2,
+                "path_interval": [
+                  "0",
+                  "1/5"
+                ]
+              }
+            ],
+            "internal_nodes": [],
+            "length_sum": "1/5",
+            "adjacent_bends": []
+          },
+          {
+            "old_metric": {
+              "name": "ear_right",
+              "start": "head_base",
+              "end": "ear_right_tip",
+              "length": 0.2
+            },
+            "ordered_segments": [
+              {
+                "segment": "ear_right",
+                "start": "head_base",
+                "end": "ear_right_tip",
+                "length": 0.2,
+                "path_interval": [
+                  "0",
+                  "1/5"
+                ]
+              }
+            ],
+            "internal_nodes": [],
+            "length_sum": "1/5",
+            "adjacent_bends": []
+          },
+          {
+            "old_metric": {
+              "name": "tail_base",
+              "start": "body_rear",
+              "end": "tail_tip",
+              "length": 1
+            },
+            "ordered_segments": [
+              {
+                "segment": "tail_base",
+                "start": "body_rear",
+                "end": "tail_mid",
+                "length": 0.6,
+                "path_interval": [
+                  "0",
+                  "3/5"
+                ]
+              },
+              {
+                "segment": "tail_tip",
+                "start": "tail_mid",
+                "end": "tail_tip",
+                "length": 0.4,
+                "path_interval": [
+                  "3/5",
+                  "1"
+                ]
+              }
+            ],
+            "internal_nodes": [
+              "tail_mid"
+            ],
+            "length_sum": "1",
+            "adjacent_bends": []
+          },
+          {
+            "old_metric": {
+              "name": "hind_left_upper",
+              "start": "body_rear",
+              "end": "hind_left_paw",
+              "length": 0.8
+            },
+            "ordered_segments": [
+              {
+                "segment": "hind_left_upper",
+                "start": "body_rear",
+                "end": "hind_left_knee",
+                "length": 0.4,
+                "path_interval": [
+                  "0",
+                  "2/5"
+                ]
+              },
+              {
+                "segment": "hind_left_lower",
+                "start": "hind_left_knee",
+                "end": "hind_left_paw",
+                "length": 0.4,
+                "path_interval": [
+                  "2/5",
+                  "4/5"
+                ]
+              }
+            ],
+            "internal_nodes": [
+              "hind_left_knee"
+            ],
+            "length_sum": "4/5",
+            "adjacent_bends": []
+          },
+          {
+            "old_metric": {
+              "name": "hind_right_upper",
+              "start": "body_rear",
+              "end": "hind_right_paw",
+              "length": 0.8
+            },
+            "ordered_segments": [
+              {
+                "segment": "hind_right_upper",
+                "start": "body_rear",
+                "end": "hind_right_knee",
+                "length": 0.4,
+                "path_interval": [
+                  "0",
+                  "2/5"
+                ]
+              },
+              {
+                "segment": "hind_right_lower",
+                "start": "hind_right_knee",
+                "end": "hind_right_paw",
+                "length": 0.4,
+                "path_interval": [
+                  "2/5",
+                  "4/5"
+                ]
+              }
+            ],
+            "internal_nodes": [
+              "hind_right_knee"
+            ],
+            "length_sum": "4/5",
+            "adjacent_bends": []
+          },
+          {
+            "old_metric": {
+              "name": "front_left_upper",
+              "start": "body_front",
+              "end": "front_left_paw",
+              "length": 0.8
+            },
+            "ordered_segments": [
+              {
+                "segment": "front_left_upper",
+                "start": "body_front",
+                "end": "front_left_knee",
+                "length": 0.4,
+                "path_interval": [
+                  "0",
+                  "2/5"
+                ]
+              },
+              {
+                "segment": "front_left_lower",
+                "start": "front_left_knee",
+                "end": "front_left_paw",
+                "length": 0.4,
+                "path_interval": [
+                  "2/5",
+                  "4/5"
+                ]
+              }
+            ],
+            "internal_nodes": [
+              "front_left_knee"
+            ],
+            "length_sum": "4/5",
+            "adjacent_bends": []
+          },
+          {
+            "old_metric": {
+              "name": "front_right_upper",
+              "start": "body_front",
+              "end": "front_right_paw",
+              "length": 0.8
+            },
+            "ordered_segments": [
+              {
+                "segment": "front_right_upper",
+                "start": "body_front",
+                "end": "front_right_knee",
+                "length": 0.4,
+                "path_interval": [
+                  "0",
+                  "2/5"
+                ]
+              },
+              {
+                "segment": "front_right_lower",
+                "start": "front_right_knee",
+                "end": "front_right_paw",
+                "length": 0.4,
+                "path_interval": [
+                  "2/5",
+                  "4/5"
+                ]
+              }
+            ],
+            "internal_nodes": [
+              "front_right_knee"
+            ],
+            "length_sum": "4/5",
+            "adjacent_bends": []
+          }
+        ],
+        "reduced_metric_tree": {
+          "name": "cat",
+          "category": "quadruped_mammal",
+          "root": "body_rear",
+          "children": [
+            {
+              "name": "spine",
+              "start": "body_rear",
+              "end": "body_front",
+              "length": 1.2
+            },
+            {
+              "name": "neck",
+              "start": "body_front",
+              "end": "head_base",
+              "length": 0.2
+            },
+            {
+              "name": "head",
+              "start": "head_base",
+              "end": "muzzle",
+              "length": 0.4
+            },
+            {
+              "name": "ear_left",
+              "start": "head_base",
+              "end": "ear_left_tip",
+              "length": 0.2
+            },
+            {
+              "name": "ear_right",
+              "start": "head_base",
+              "end": "ear_right_tip",
+              "length": 0.2
+            },
+            {
+              "name": "tail_base",
+              "start": "body_rear",
+              "end": "tail_tip",
+              "length": 1
+            },
+            {
+              "name": "hind_left_upper",
+              "start": "body_rear",
+              "end": "hind_left_paw",
+              "length": 0.8
+            },
+            {
+              "name": "hind_right_upper",
+              "start": "body_rear",
+              "end": "hind_right_paw",
+              "length": 0.8
+            },
+            {
+              "name": "front_left_upper",
+              "start": "body_front",
+              "end": "front_left_paw",
+              "length": 0.8
+            },
+            {
+              "name": "front_right_upper",
+              "start": "body_front",
+              "end": "front_right_paw",
+              "length": 0.8
+            }
+          ]
+        },
+        "packing_input": "reduced_metric_tree",
+        "shaping_status": "NOT_IMPLEMENTED",
+        "material_bend_binding": "UNPROVED: path intervals are semantic distances, not paper hinges"
+      }
+    }
+  },
+  "allocations": [
+    {
+      "branch": "hind_left_upper",
+      "start": "body_rear",
+      "end": "hind_left_paw",
+      "requested_length": 0.8,
+      "grid_length": 4,
+      "parent_joint": "body_rear",
+      "kind": "flap",
+      "outer_rect": [
+        0,
+        0,
+        4,
+        24
+      ],
+      "owned_rectangles": [
+        [
+          0,
+          0,
+          4,
+          24
+        ]
+      ],
+      "root_sides": [
+        {
+          "joint": "body_rear",
+          "p1": [
+            "4",
+            "0"
+          ],
+          "p2": [
+            "4",
+            "4"
+          ]
+        },
+        {
+          "joint": "body_rear",
+          "p1": [
+            "4",
+            "4"
+          ],
+          "p2": [
+            "4",
+            "24"
+          ]
+        }
+      ],
+      "free_sides": [
+        {
+          "p1": [
+            "0",
+            "0"
+          ],
+          "p2": [
+            "0",
+            "24"
+          ]
+        },
+        {
+          "p1": [
+            "0",
+            "0"
+          ],
+          "p2": [
+            "4",
+            "0"
+          ]
+        },
+        {
+          "p1": [
+            "0",
+            "24"
+          ],
+          "p2": [
+            "4",
+            "24"
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "hind_right_upper",
+      "start": "body_rear",
+      "end": "hind_right_paw",
+      "requested_length": 0.8,
+      "grid_length": 4,
+      "parent_joint": "body_rear",
+      "kind": "flap",
+      "outer_rect": [
+        4,
+        0,
+        14,
+        4
+      ],
+      "owned_rectangles": [
+        [
+          4,
+          0,
+          14,
+          4
+        ]
+      ],
+      "root_sides": [
+        {
+          "joint": "body_rear",
+          "p1": [
+            "4",
+            "0"
+          ],
+          "p2": [
+            "4",
+            "4"
+          ]
+        },
+        {
+          "joint": "body_rear",
+          "p1": [
+            "14",
+            "0"
+          ],
+          "p2": [
+            "14",
+            "4"
+          ]
+        },
+        {
+          "joint": "body_rear",
+          "p1": [
+            "4",
+            "4"
+          ],
+          "p2": [
+            "14",
+            "4"
+          ]
+        }
+      ],
+      "free_sides": [
+        {
+          "p1": [
+            "4",
+            "0"
+          ],
+          "p2": [
+            "14",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "tail_base",
+      "start": "body_rear",
+      "end": "tail_tip",
+      "requested_length": 1,
+      "grid_length": 5,
+      "parent_joint": "body_rear",
+      "kind": "flap",
+      "outer_rect": [
+        4,
+        4,
+        14,
+        24
+      ],
+      "owned_rectangles": [
+        [
+          4,
+          4,
+          14,
+          24
+        ]
+      ],
+      "root_sides": [
+        {
+          "joint": "body_rear",
+          "p1": [
+            "4",
+            "4"
+          ],
+          "p2": [
+            "4",
+            "24"
+          ]
+        },
+        {
+          "joint": "body_rear",
+          "p1": [
+            "4",
+            "4"
+          ],
+          "p2": [
+            "14",
+            "4"
+          ]
+        },
+        {
+          "joint": "body_rear",
+          "p1": [
+            "14",
+            "4"
+          ],
+          "p2": [
+            "14",
+            "24"
+          ]
+        }
+      ],
+      "free_sides": [
+        {
+          "p1": [
+            "4",
+            "24"
+          ],
+          "p2": [
+            "14",
+            "24"
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "spine",
+      "start": "body_rear",
+      "end": "body_front",
+      "requested_length": 1.2,
+      "grid_length": 6,
+      "parent_joint": "body_rear",
+      "kind": "river",
+      "outer_rect": [
+        14,
+        0,
+        24,
+        24
+      ],
+      "owned_rectangles": [
+        [
+          14,
+          0,
+          20,
+          24
+        ]
+      ],
+      "child_joint": "body_front",
+      "inner_rect": [
+        20,
+        0,
+        24,
+        24
+      ],
+      "root_sides": [
+        {
+          "joint": "body_front",
+          "p1": [
+            "20",
+            "0"
+          ],
+          "p2": [
+            "20",
+            "4"
+          ]
+        },
+        {
+          "joint": "body_front",
+          "p1": [
+            "20",
+            "4"
+          ],
+          "p2": [
+            "20",
+            "12"
+          ]
+        },
+        {
+          "joint": "body_front",
+          "p1": [
+            "20",
+            "12"
+          ],
+          "p2": [
+            "20",
+            "24"
+          ]
+        },
+        {
+          "joint": "body_rear",
+          "p1": [
+            "14",
+            "0"
+          ],
+          "p2": [
+            "14",
+            "4"
+          ]
+        },
+        {
+          "joint": "body_rear",
+          "p1": [
+            "14",
+            "4"
+          ],
+          "p2": [
+            "14",
+            "24"
+          ]
+        }
+      ],
+      "free_sides": [
+        {
+          "p1": [
+            "14",
+            "0"
+          ],
+          "p2": [
+            "20",
+            "0"
+          ]
+        },
+        {
+          "p1": [
+            "14",
+            "24"
+          ],
+          "p2": [
+            "20",
+            "24"
+          ]
+        }
+      ],
+      "contour_tracks": [
+        {
+          "level": 0,
+          "rectangles": [
+            [
+              14,
+              0,
+              15,
+              24
+            ]
+          ],
+          "unit_cells": 24
+        },
+        {
+          "level": 1,
+          "rectangles": [
+            [
+              15,
+              0,
+              16,
+              24
+            ]
+          ],
+          "unit_cells": 24
+        },
+        {
+          "level": 2,
+          "rectangles": [
+            [
+              16,
+              0,
+              17,
+              24
+            ]
+          ],
+          "unit_cells": 24
+        },
+        {
+          "level": 3,
+          "rectangles": [
+            [
+              17,
+              0,
+              18,
+              24
+            ]
+          ],
+          "unit_cells": 24
+        },
+        {
+          "level": 4,
+          "rectangles": [
+            [
+              18,
+              0,
+              19,
+              24
+            ]
+          ],
+          "unit_cells": 24
+        },
+        {
+          "level": 5,
+          "rectangles": [
+            [
+              19,
+              0,
+              20,
+              24
+            ]
+          ],
+          "unit_cells": 24
+        }
+      ]
+    },
+    {
+      "branch": "front_left_upper",
+      "start": "body_front",
+      "end": "front_left_paw",
+      "requested_length": 0.8,
+      "grid_length": 4,
+      "parent_joint": "body_front",
+      "kind": "flap",
+      "outer_rect": [
+        20,
+        0,
+        24,
+        4
+      ],
+      "owned_rectangles": [
+        [
+          20,
+          0,
+          24,
+          4
+        ]
+      ],
+      "root_sides": [
+        {
+          "joint": "body_front",
+          "p1": [
+            "20",
+            "4"
+          ],
+          "p2": [
+            "24",
+            "4"
+          ]
+        },
+        {
+          "joint": "body_front",
+          "p1": [
+            "20",
+            "0"
+          ],
+          "p2": [
+            "20",
+            "4"
+          ]
+        }
+      ],
+      "free_sides": [
+        {
+          "p1": [
+            "24",
+            "0"
+          ],
+          "p2": [
+            "24",
+            "4"
+          ]
+        },
+        {
+          "p1": [
+            "20",
+            "0"
+          ],
+          "p2": [
+            "24",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "front_right_upper",
+      "start": "body_front",
+      "end": "front_right_paw",
+      "requested_length": 0.8,
+      "grid_length": 4,
+      "parent_joint": "body_front",
+      "kind": "flap",
+      "outer_rect": [
+        20,
+        4,
+        24,
+        12
+      ],
+      "owned_rectangles": [
+        [
+          20,
+          4,
+          24,
+          12
+        ]
+      ],
+      "root_sides": [
+        {
+          "joint": "body_front",
+          "p1": [
+            "20",
+            "4"
+          ],
+          "p2": [
+            "24",
+            "4"
+          ]
+        },
+        {
+          "joint": "body_front",
+          "p1": [
+            "20",
+            "12"
+          ],
+          "p2": [
+            "24",
+            "12"
+          ]
+        },
+        {
+          "joint": "body_front",
+          "p1": [
+            "20",
+            "4"
+          ],
+          "p2": [
+            "20",
+            "12"
+          ]
+        }
+      ],
+      "free_sides": [
+        {
+          "p1": [
+            "24",
+            "4"
+          ],
+          "p2": [
+            "24",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "neck",
+      "start": "body_front",
+      "end": "head_base",
+      "requested_length": 0.2,
+      "grid_length": 1,
+      "parent_joint": "body_front",
+      "kind": "river",
+      "outer_rect": [
+        20,
+        12,
+        24,
+        24
+      ],
+      "owned_rectangles": [
+        [
+          20,
+          12,
+          24,
+          13
+        ],
+        [
+          20,
+          13,
+          21,
+          24
+        ]
+      ],
+      "child_joint": "head_base",
+      "inner_rect": [
+        21,
+        13,
+        24,
+        24
+      ],
+      "root_sides": [
+        {
+          "joint": "body_front",
+          "p1": [
+            "20",
+            "12"
+          ],
+          "p2": [
+            "24",
+            "12"
+          ]
+        },
+        {
+          "joint": "body_front",
+          "p1": [
+            "20",
+            "12"
+          ],
+          "p2": [
+            "20",
+            "24"
+          ]
+        },
+        {
+          "joint": "head_base",
+          "p1": [
+            "21",
+            "17"
+          ],
+          "p2": [
+            "21",
+            "24"
+          ]
+        },
+        {
+          "joint": "head_base",
+          "p1": [
+            "21",
+            "13"
+          ],
+          "p2": [
+            "24",
+            "13"
+          ]
+        },
+        {
+          "joint": "head_base",
+          "p1": [
+            "21",
+            "13"
+          ],
+          "p2": [
+            "21",
+            "17"
+          ]
+        }
+      ],
+      "free_sides": [
+        {
+          "p1": [
+            "24",
+            "12"
+          ],
+          "p2": [
+            "24",
+            "13"
+          ]
+        },
+        {
+          "p1": [
+            "20",
+            "24"
+          ],
+          "p2": [
+            "21",
+            "24"
+          ]
+        }
+      ],
+      "contour_tracks": [
+        {
+          "level": 0,
+          "rectangles": [
+            [
+              20,
+              12,
+              24,
+              13
+            ],
+            [
+              20,
+              13,
+              21,
+              24
+            ]
+          ],
+          "unit_cells": 15
+        }
+      ]
+    },
+    {
+      "branch": "head",
+      "start": "head_base",
+      "end": "muzzle",
+      "requested_length": 0.4,
+      "grid_length": 2,
+      "parent_joint": "head_base",
+      "kind": "flap",
+      "outer_rect": [
+        21,
+        13,
+        24,
+        17
+      ],
+      "owned_rectangles": [
+        [
+          21,
+          13,
+          24,
+          17
+        ]
+      ],
+      "root_sides": [
+        {
+          "joint": "head_base",
+          "p1": [
+            "21",
+            "17"
+          ],
+          "p2": [
+            "23",
+            "17"
+          ]
+        },
+        {
+          "joint": "head_base",
+          "p1": [
+            "23",
+            "17"
+          ],
+          "p2": [
+            "24",
+            "17"
+          ]
+        },
+        {
+          "joint": "head_base",
+          "p1": [
+            "21",
+            "13"
+          ],
+          "p2": [
+            "24",
+            "13"
+          ]
+        },
+        {
+          "joint": "head_base",
+          "p1": [
+            "21",
+            "13"
+          ],
+          "p2": [
+            "21",
+            "17"
+          ]
+        }
+      ],
+      "free_sides": [
+        {
+          "p1": [
+            "24",
+            "13"
+          ],
+          "p2": [
+            "24",
+            "17"
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "ear_left",
+      "start": "head_base",
+      "end": "ear_left_tip",
+      "requested_length": 0.2,
+      "grid_length": 1,
+      "parent_joint": "head_base",
+      "kind": "flap",
+      "outer_rect": [
+        21,
+        17,
+        23,
+        24
+      ],
+      "owned_rectangles": [
+        [
+          21,
+          17,
+          23,
+          24
+        ]
+      ],
+      "root_sides": [
+        {
+          "joint": "head_base",
+          "p1": [
+            "23",
+            "17"
+          ],
+          "p2": [
+            "23",
+            "24"
+          ]
+        },
+        {
+          "joint": "head_base",
+          "p1": [
+            "21",
+            "17"
+          ],
+          "p2": [
+            "23",
+            "17"
+          ]
+        },
+        {
+          "joint": "head_base",
+          "p1": [
+            "21",
+            "17"
+          ],
+          "p2": [
+            "21",
+            "24"
+          ]
+        }
+      ],
+      "free_sides": [
+        {
+          "p1": [
+            "21",
+            "24"
+          ],
+          "p2": [
+            "23",
+            "24"
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "ear_right",
+      "start": "head_base",
+      "end": "ear_right_tip",
+      "requested_length": 0.2,
+      "grid_length": 1,
+      "parent_joint": "head_base",
+      "kind": "flap",
+      "outer_rect": [
+        23,
+        17,
+        24,
+        24
+      ],
+      "owned_rectangles": [
+        [
+          23,
+          17,
+          24,
+          24
+        ]
+      ],
+      "root_sides": [
+        {
+          "joint": "head_base",
+          "p1": [
+            "23",
+            "17"
+          ],
+          "p2": [
+            "23",
+            "24"
+          ]
+        },
+        {
+          "joint": "head_base",
+          "p1": [
+            "23",
+            "17"
+          ],
+          "p2": [
+            "24",
+            "17"
+          ]
+        }
+      ],
+      "free_sides": [
+        {
+          "p1": [
+            "24",
+            "17"
+          ],
+          "p2": [
+            "24",
+            "24"
+          ]
+        },
+        {
+          "p1": [
+            "23",
+            "24"
+          ],
+          "p2": [
+            "24",
+            "24"
+          ]
+        }
+      ]
+    }
+  ],
+  "joint_hinges": {
+    "body_front": [
+      {
+        "p1": [
+          "20",
+          "4"
+        ],
+        "p2": [
+          "24",
+          "4"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "20",
+          "12"
+        ],
+        "p2": [
+          "24",
+          "12"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "20",
+          "0"
+        ],
+        "p2": [
+          "20",
+          "24"
+        ],
+        "role": "hinge"
+      }
+    ],
+    "body_rear": [
+      {
+        "p1": [
+          "4",
+          "4"
+        ],
+        "p2": [
+          "14",
+          "4"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "4",
+          "0"
+        ],
+        "p2": [
+          "4",
+          "24"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "14",
+          "0"
+        ],
+        "p2": [
+          "14",
+          "24"
+        ],
+        "role": "hinge"
+      }
+    ],
+    "head_base": [
+      {
+        "p1": [
+          "21",
+          "13"
+        ],
+        "p2": [
+          "24",
+          "13"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "21",
+          "17"
+        ],
+        "p2": [
+          "24",
+          "17"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "21",
+          "13"
+        ],
+        "p2": [
+          "21",
+          "24"
+        ],
+        "role": "hinge"
+      },
+      {
+        "p1": [
+          "23",
+          "17"
+        ],
+        "p2": [
+          "23",
+          "24"
+        ],
+        "role": "hinge"
+      }
+    ]
+  }
+}

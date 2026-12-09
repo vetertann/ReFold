@@ -1,0 +1,127 @@
+{
+  "name": "cat",
+  "category": "quadruped_mammal",
+  "root": "body_rear",
+  "children": [
+    {
+      "name": "spine",
+      "start": "body_rear",
+      "end": "body_front",
+      "length": 6.0,
+      "azimuth_angle": 0.0,
+      "elevation_angle": 0.0
+    },
+    {
+      "name": "neck",
+      "start": "body_front",
+      "end": "head_base",
+      "length": 1.0,
+      "azimuth_angle": 0.0,
+      "elevation_angle": 45.0
+    },
+    {
+      "name": "head",
+      "start": "head_base",
+      "end": "muzzle",
+      "length": 2.0,
+      "azimuth_angle": 0.0,
+      "elevation_angle": 10.0
+    },
+    {
+      "name": "ear_left",
+      "start": "head_base",
+      "end": "ear_left_tip",
+      "length": 1.0,
+      "azimuth_angle": -25.0,
+      "elevation_angle": 70.0
+    },
+    {
+      "name": "ear_right",
+      "start": "head_base",
+      "end": "ear_right_tip",
+      "length": 1.0,
+      "azimuth_angle": 25.0,
+      "elevation_angle": 70.0
+    },
+    {
+      "name": "tail_base",
+      "start": "body_rear",
+      "end": "tail_mid",
+      "length": 3.0,
+      "azimuth_angle": 180.0,
+      "elevation_angle": -15.0
+    },
+    {
+      "name": "tail_tip",
+      "start": "tail_mid",
+      "end": "tail_tip",
+      "length": 2.0,
+      "azimuth_angle": 180.0,
+      "elevation_angle": 25.0
+    },
+    {
+      "name": "hind_left_upper",
+      "start": "body_rear",
+      "end": "hind_left_knee",
+      "length": 2.0,
+      "azimuth_angle": -90.0,
+      "elevation_angle": -60.0
+    },
+    {
+      "name": "hind_left_lower",
+      "start": "hind_left_knee",
+      "end": "hind_left_paw",
+      "length": 2.0,
+      "azimuth_angle": -90.0,
+      "elevation_angle": -85.0
+    },
+    {
+      "name": "hind_right_upper",
+      "start": "body_rear",
+      "end": "hind_right_knee",
+      "length": 2.0,
+      "azimuth_angle": 90.0,
+      "elevation_angle": -60.0
+    },
+    {
+      "name": "hind_right_lower",
+      "start": "hind_right_knee",
+      "end": "hind_right_paw",
+      "length": 2.0,
+      "azimuth_angle": 90.0,
+      "elevation_angle": -85.0
+    },
+    {
+      "name": "front_left_upper",
+      "start": "body_front",
+      "end": "front_left_knee",
+      "length": 2.0,
+      "azimuth_angle": -90.0,
+      "elevation_angle": -60.0
+    },
+    {
+      "name": "front_left_lower",
+      "start": "front_left_knee",
+      "end": "front_left_paw",
+      "length": 2.0,
+      "azimuth_angle": -90.0,
+      "elevation_angle": -85.0
+    },
+    {
+      "name": "front_right_upper",
+      "start": "body_front",
+      "end": "front_right_knee",
+      "length": 2.0,
+      "azimuth_angle": 90.0,
+      "elevation_angle": -60.0
+    },
+    {
+      "name": "front_right_lower",
+      "start": "front_right_knee",
+      "end": "front_right_paw",
+      "length": 2.0,
+      "azimuth_angle": 90.0,
+      "elevation_angle": -85.0
+    }
+  ]
+}

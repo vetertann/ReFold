@@ -1,0 +1,5 @@
+{
+  "prompt": "cat",
+  "square_grid": 24,
+  "grid_units_per_semantic_unit": 1.0
+}

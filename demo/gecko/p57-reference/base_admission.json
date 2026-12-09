@@ -1,0 +1,42 @@
+{
+  "base_global_proof": {
+    "certificate_sha256": "bf059f08a7cd98ff18cd8069aada172f02ce6e32d5f2706b47b4d41acc9f4357",
+    "checked": true,
+    "conflicts": [],
+    "layer_order_search_performed": false,
+    "replay": {
+      "checked_pair_order_count": 461,
+      "checker": "independent_compact_total_order_v2",
+      "constraint_counts": {
+        "taco_taco": 10616,
+        "taco_tortilla": 11920,
+        "tortilla_tortilla": 0,
+        "transitivity": 0
+      },
+      "error_count": 0,
+      "errors": [],
+      "face_count": 248,
+      "overlap_pair_count": 18724,
+      "universal_canonical_transitivity": true,
+      "valid": true
+    },
+    "route": "regenerated_inputs_saved_order",
+    "source_fold_sha256": "8c438789b73334d7b47575a5b9ed2e1267a05ab1dc02264f39d802377c23c3e0",
+    "status": "feasible",
+    "valid": true
+  },
+  "paths": {
+    "base_proof": "base-layer-certificate.json",
+    "signed_base": "../pose/signed_base.fold",
+    "tree": "../tree.json"
+  },
+  "stage": "native_base_proof_and_replay",
+  "stages": {
+    "native_base_proof_and_replay": {
+      "wall_seconds": 1.8287382919988886
+    },
+    "source_binding": {
+      "wall_seconds": 0.016885208002349827
+    }
+  }
+}

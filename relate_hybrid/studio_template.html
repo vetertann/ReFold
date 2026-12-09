@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReFold</title>
+<meta name="claude:search" content="ReFold: an animated studio in which an animal's name becomes origami. A vision-language model (VLM) writes the tree, the P57 hybrid packs and creases the square, and the Relate graph database folds the base, derives and solves the layer order and poses the model in Cypher, before the hybrid's recorded VLM shaping. A live log names each step, with the Relate steps highlighted.">
+<style>
+/* VOICE  a calm instrument: exact numbers, few words, the paper does the talking
+   IDEA   one sheet of paper on a quiet table; generous empty space around a single object
+   PICTURE the sheet becomes a tree's packing, a crease pattern, a graph, a folded base and finally a cat
+   COLOUR warm paper ground, ink, indigo for valleys; vermilion is kept for Relate alone
+   TYPE   a book serif for titles, a quiet sans for text, a mono for queries and numbers
+   LAYOUT full-bleed stage; prompt top-left, log right on a hairline, caption and timeline along the bottom */
+:root{--bg:#f1ede4;--paper:#faf8f3;--ink:#1f1d1a;--mute:#6d675d;--faint:#a29b8e;--line:rgba(31,29,26,.13);
+  --relate:#c43d26;--relate-dim:rgba(196,61,38,.07);--m:#2a2622;--v:#36588f;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--log:clamp(290px,24vw,360px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;background:radial-gradient(85% 75% at 42% 44%,#f9f6f0 0%,#f2eee5 58%,#e8e2d6 100%)}
+#gl,#fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fx{pointer-events:none}
+#gl{cursor:grab;touch-action:none}
+#gl:active{cursor:grabbing}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .32' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .36 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* composer */
+.composer{position:fixed;left:44px;top:38px;width:min(390px,calc(100vw - 88px));z-index:3}
+.brand{font:500 10.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);display:flex;gap:12px;align-items:center}
+.mark{width:22px;height:22px;color:var(--ink)}
+.brand b{font:400 19px/1 var(--serif);letter-spacing:.01em;text-transform:none;color:var(--ink)}
+.brand span{padding-left:12px;border-left:1px solid var(--line)}
+h1{font:400 clamp(27px,2.6vw,38px)/1.16 var(--serif);letter-spacing:.003em;margin:22px 0 28px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--relate)}
+h1 .nw{white-space:nowrap}
+.ask{display:flex;gap:14px;align-items:flex-end;border-bottom:1px solid var(--ink);padding:0 0 10px}
+.ask label.field{flex:1;display:flex;flex-direction:column;gap:6px}
+.ask small{font:500 9.5px/1.2 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.ask input[type=text]{all:unset;font:400 26px/1.2 var(--serif);color:var(--ink);caret-color:var(--relate);width:100%}
+.photo{position:relative;width:44px;height:44px;border-radius:2px;overflow:hidden;border:1px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center;color:var(--faint);font:500 8.5px/1.2 var(--mono);text-align:center;letter-spacing:.1em;text-transform:uppercase}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75)}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.photo-wrap{position:relative;flex:none}
+.unphoto{all:unset;position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 13px/18px var(--sans);text-align:center;cursor:pointer;box-shadow:0 0 0 2px var(--bg)}
+.unphoto:hover{background:var(--relate)}
+.unphoto[hidden]{display:none}
+.go{all:unset;cursor:pointer;padding:0 18px;border-radius:2px;background:var(--ink);color:var(--paper);font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:10px;min-height:44px;transition:background .3s}
+.go:hover{background:var(--relate)}
+.go:focus-visible,button:focus-visible,.photo:focus-within,#entries li:focus-visible,.track:focus-visible{outline:1px solid var(--relate);outline-offset:3px}
+.demos{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px;font:500 9.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.demos button{all:unset;cursor:pointer;font:400 15px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--mute);padding:6px 11px 7px;border:1px solid var(--line);border-radius:2px;transition:color .3s,border-color .3s}
+.demos button:hover,.demos button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.demos button:disabled{opacity:.4;cursor:default}
+.demos .mode{margin-left:4px;letter-spacing:.14em}
+.demos .vlmset{all:unset;cursor:pointer;margin-left:auto;font:500 9.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);padding:6px 0;border-bottom:1px dotted var(--faint)}
+.demos .vlmset:hover,.demos .vlmset[aria-expanded=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.demos .vlmset:disabled{opacity:.4;cursor:default}
+.settings{position:relative;z-index:3;margin-top:14px;padding:14px 16px 12px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;max-width:52ch}
+.settings[hidden]{display:none}
+.settings label{display:flex;flex-direction:column;gap:6px}
+.settings label:first-child{grid-column:1/-1}
+.settings .paper-size{grid-column:1/-1}
+.settings small{font:500 9.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.settings select,.settings input{all:unset;font:400 15px/1.2 var(--serif);color:var(--ink);padding:4px 0 6px;border-bottom:1px solid var(--line);min-width:0}
+.settings select{cursor:pointer}
+.settings select:focus,.settings input:focus{border-bottom-color:var(--ink)}
+.settings input::placeholder{color:var(--faint)}
+.settings input:disabled{color:var(--faint);cursor:not-allowed}
+.settings p{grid-column:1/-1;font-size:12px;line-height:1.5;color:var(--mute)}
+.go.stop{background:var(--relate)}
+.ask input:disabled{color:var(--mute)}
+@keyframes wait{50%{opacity:.3}}
+.ticks span.wait{color:var(--relate);animation:wait 1.4s ease-in-out infinite}
+.caption.waiting .counter::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--relate);margin-right:9px;vertical-align:1px;animation:wait 1.2s ease-in-out infinite}
+.note{margin-top:12px;font-size:12.5px;color:var(--mute);min-height:1.2em;max-width:46ch}
+.note b{color:var(--ink);font-weight:500}
+
+/* log */
+.log{position:fixed;right:40px;top:40px;bottom:118px;width:var(--log);z-index:3;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.log header{display:flex;justify-content:space-between;align-items:center;padding:2px 0 16px 22px}
+.log header b{font:500 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.legend{display:flex;gap:12px;font:500 9.5px/1 var(--mono);letter-spacing:.08em;color:var(--faint)}
+.legend span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--c)}
+#entries{list-style:none;margin:0;padding:0 0 60px;overflow-y:auto;flex:1;scrollbar-width:none;mask-image:linear-gradient(transparent 0,#000 24px,#000 80%,transparent)}
+#entries::-webkit-scrollbar{display:none}
+#entries li{display:grid;grid-template-columns:4.4em 1fr auto;gap:2px 12px;padding:7px 0 7px 20px;margin-left:-1px;border-left:2px solid transparent;animation:in .6s cubic-bezier(.2,.8,.2,1) both}
+#entries li[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+.tag{font:600 8.5px/1.9 var(--mono);letter-spacing:.16em;color:var(--c)}
+.txt{font-size:12.6px;line-height:1.55;color:var(--mute);transition:color .4s}
+.txt b{color:var(--ink);font-weight:500}
+.ms{font:500 10.5px/1.8 var(--mono);color:var(--faint);white-space:nowrap}
+#entries li.relate{border-left-color:var(--relate);background:linear-gradient(90deg,var(--relate-dim),transparent 85%)}
+#entries li.now .txt{color:var(--ink)}
+#entries li pre{grid-column:2/-1;margin:8px 0 4px;padding:10px 12px;background:rgba(250,248,243,.8);border:1px solid var(--line);border-left:2px solid var(--relate);font:10.5px/1.5 var(--mono);color:#4b423b;white-space:pre-wrap;max-height:190px;overflow:auto;display:none}
+#entries li.open pre{display:block}
+#entries li[data-q]{cursor:pointer}
+#entries li[data-q] .txt::after{content:"  +";color:var(--relate);font-size:10px}
+#entries li.open[data-q] .txt::after{content:"  −"}
+
+/* caption */
+.caption{position:fixed;left:44px;bottom:124px;z-index:2;width:min(430px,calc(100vw - var(--log) - 140px));pointer-events:none}
+.caption .swap{transition:opacity .6s,transform .6s}
+.kick{font:500 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--faint);display:flex;gap:12px;align-items:center}
+.kick .who{color:var(--c,var(--mute))}
+.caption h2{font:400 clamp(30px,2.9vw,44px)/1.08 var(--serif);margin:12px 0 10px;letter-spacing:-.005em}
+.caption p{margin:0;color:var(--mute);font-size:13.5px;max-width:54ch}
+.caption code{display:block;margin-top:12px;font:11.5px/1.5 var(--mono);color:var(--relate);white-space:pre-wrap}
+.caption.out .swap{opacity:0;transform:translateY(4px)}
+.counter{font:500 12px/1 var(--mono);color:var(--ink);margin-top:12px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+
+/* photo card: a print with a white margin */
+.ref{position:relative;width:min(180px,16vw,19vh);margin:18px 0 0 4px;padding:8px 8px 26px;background:var(--paper);box-shadow:0 1px 0 rgba(31,29,26,.06),0 18px 40px -12px rgba(60,48,36,.22);opacity:0;transform:translateY(8px) rotate(-1.2deg);transition:opacity 1s,transform 1s;pointer-events:none}
+.ref.on{opacity:1;transform:rotate(-1.2deg)}
+.ref img{display:block;width:100%;filter:saturate(.8)}
+.ref span{position:absolute;left:10px;bottom:8px;white-space:nowrap;font:500 9px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+/* timeline */
+.timeline{position:fixed;left:44px;right:40px;bottom:30px;z-index:3;height:56px;display:flex;align-items:center;gap:18px}
+.play{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:border-color .3s}
+.play:hover{border-color:var(--ink)}
+.play svg{width:12px;height:12px}
+.track{position:relative;flex:1;height:44px;cursor:pointer;touch-action:none}
+.rail{position:absolute;left:0;right:0;top:14px;height:1px;background:var(--line)}
+.fill{position:absolute;left:0;top:14px;height:1px;background:var(--ink)}
+.knob{position:absolute;top:10px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px var(--bg)}
+.ticks{position:absolute;inset:0}
+.ticks span{position:absolute;top:24px;font:500 9.5px/1.2 var(--mono);letter-spacing:.12em;color:var(--faint);white-space:nowrap;transform:translateX(3px);transition:color .4s}
+.ticks span::before{content:"";position:absolute;left:-3px;top:-14px;width:1px;height:7px;background:var(--faint);opacity:.6}
+.ticks span.r::after{content:"";position:absolute;left:-3px;right:0;top:-11px;height:2px;background:var(--relate);opacity:.25}
+.ticks span.on{color:var(--ink)}
+.ticks span.r.on{color:var(--relate)}
+.clock{font:500 11px/1 var(--mono);color:var(--mute);width:5em;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:900px){
+  .log{top:auto;height:24vh;left:20px;right:20px;width:auto;bottom:76px;border-left:none;border-top:1px solid var(--line);padding-top:10px}
+  .log header{padding-left:0;padding-bottom:8px}
+  #entries li{padding-left:10px}
+  .caption{bottom:calc(24vh + 88px);left:20px;width:calc(100vw - 40px)}
+  .caption p,.caption code{display:none}
+  .caption h2{font-size:24px;margin:6px 0 2px}
+  .composer{left:20px;top:18px;width:calc(100vw - 40px)}
+  .brand{display:none}
+  h1{font-size:19px;margin:0 0 12px}
+  h1 br{display:none}
+  .ask{padding-bottom:6px}
+  .ask small{display:none}
+  .demos{margin-top:8px}
+  .ask input[type=text]{font-size:20px}
+  .photo{width:34px;height:34px}
+  .go{min-height:34px;padding:0 14px}
+  .timeline{left:20px;right:20px;bottom:12px}
+  .ticks span{display:none}
+  .ref{display:none}
+}
+@media (prefers-reduced-motion:reduce){#entries li{animation:none}.caption .swap{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="gl" aria-label="The paper, animated from a flat square to the folded and posed model. Drag to turn, scroll to zoom." tabindex="0"></canvas><canvas id="fx" aria-hidden="true"></canvas><div class="grain"></div></div>
+
+<section class="composer" aria-label="Prompt">
+  <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 21 21 3" stroke="var(--relate)" stroke-width="1.3" stroke-dasharray="2.6 2"/><path d="M21 3v9.5L11.5 3z" fill="var(--relate)"/></svg><b>ReFold</b><span>P57 hybrid · Relate</span></div>
+  <h1>Type any animal. <br>The <em>Relate database</em> <span class="nw">folds it.</span></h1>
+  <form class="ask" id="ask">
+    <label class="field"><small>Prompt</small><input id="prompt" type="text" autocomplete="off" spellcheck="false" aria-label="Prompt"></label>
+    <div class="photo-wrap"><label class="photo" id="photo" title="Optional photo: the VLM poses and shapes the paper against it. Click to choose or replace."><span id="photoHint">+<br>photo</span><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Optional photo"></label><button type="button" class="unphoto" id="unphoto" aria-label="Remove photo" title="Remove photo" hidden>×</button></div>
+    <button class="go" id="go" type="submit"><span id="goText">Fold</span> <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </form>
+  <div class="demos" id="demos"></div>
+  <div class="settings" id="settings" role="group" aria-label="Run settings" hidden>
+    <label><small>Provider</small><select id="vProvider">
+      <option value="">From .env</option><option value="nebius">Nebius</option><option value="openrouter">OpenRouter</option><option value="openai">OpenAI</option>
+    </select></label>
+    <label><small>Model</small><input id="vModel" type="text" autocomplete="off" spellcheck="false"></label>
+    <label><small>API token</small><input id="vKey" type="password" autocomplete="off" spellcheck="false"></label>
+    <label class="paper-size"><small>Paper size</small><select id="paperGrid">
+      <option value="">Auto · 24 × 24 → 32 × 32</option>
+      <option value="24">Fixed · 24 × 24</option><option value="32">Fixed · 32 × 32</option>
+    </select></label>
+    <p id="vHint"></p>
+  </div>
+  <p class="note" id="note"></p>
+  <figure class="ref" id="ref"><img id="refImg" alt="Reference photo the VLM shaper compared the paper with"><span>shaper reference</span></figure>
+</section>
+
+<div class="caption" id="caption"><div class="swap">
+  <div class="kick"><span id="kNum">01</span><span class="who" id="kWho"></span></div>
+  <h2 id="cTitle"></h2>
+  <p id="cText"></p>
+  <div class="counter" id="cCount"></div>
+  <code id="cCode"></code>
+</div></div>
+
+<aside class="log" aria-label="Running log">
+  <header><b>Running log</b><div class="legend"><span style="--c:var(--relate)">Relate</span><span style="--c:#a4772c">VLM</span><span style="--c:#6d675d">P57</span></div></header>
+  <ol id="entries" aria-live="polite"></ol>
+</aside>
+
+<div class="timeline">
+  <button class="play" id="play" type="button" aria-label="Pause"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg></button>
+  <div class="track" id="track" role="slider" aria-label="Pipeline time" aria-valuemin="0" tabindex="0"><div class="rail"></div><div class="fill" id="fill"></div><div class="ticks" id="ticks"></div><div class="knob" id="knob"></div></div>
+  <div class="clock" id="clock">0.0 s</div>
+</div>
+
+<script>
+{
+const BOOT = /*DATA*/null;   // {demos: {name: data}, live: true when the ReFold server can fold new prompts}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
+const span = (t, a, b) => ease((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const lerp3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+const fmt = n => n == null ? "–" : Number(n).toLocaleString("en-US");
+const nice = s => String(s ?? "").replace(/_/g, " ");
+// a tool argument in a few words: lists and records by the branch names they carry
+const brief = v => v == null || typeof v === "boolean" ? ""
+  : Array.isArray(v) ? (v.map(brief).filter(Boolean).slice(0, 3).join(", ") + (v.length > 3 ? ` +${v.length - 3}` : ""))
+  : typeof v === "object" ? brief(v.element_name ?? v.distal ?? v.name ?? Object.values(v).find(x => typeof x === "string"))
+  : nice(v);
+const clockOf = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const RELATE = "#c43d26", MODEL = "#a4772c", P57 = "#6d675d", CHECK = "#5a7a4b", INK = "#1f1d1a", MOUNTAIN = "#2a2622", VALLEY = "#36588f";
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const up = p => [p[0], p[2], -p[1]];   // Relate's world is z-up; the page is y-up
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const scale = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const norm = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const rodrigues = (k, th) => { const c = Math.cos(th), s = Math.sin(th), C = 1 - c, [x, y, z] = k;
+  return [c + x * x * C, x * y * C - z * s, x * z * C + y * s, y * x * C + z * s, c + y * y * C, y * z * C - x * s, z * x * C - y * s, z * y * C + x * s, c + z * z * C]; };
+const mv = (R, p) => [R[0] * p[0] + R[1] * p[1] + R[2] * p[2], R[3] * p[0] + R[4] * p[1] + R[5] * p[2], R[6] * p[0] + R[7] * p[1] + R[8] * p[2]];
+const mm = (A, Bm) => { const o = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) o.push(A[i * 3] * Bm[j] + A[i * 3 + 1] * Bm[3 + j] + A[i * 3 + 2] * Bm[6 + j]); return o; };
+const hsl = (h, s, l) => { s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)); return [f(0), f(8), f(4)]; };
+const css = (c, a = 1) => `rgba(${c.map(x => Math.round(x * 255)).join(",")},${a})`;
+const box = pts => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of pts) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], p[i]); hi[i] = Math.max(hi[i], p[i]); } return { lo, hi, c: lo.map((v, i) => (v + hi[i]) / 2), r: Math.hypot(...hi.map((v, i) => v - lo[i])) / 2 }; };
+const merge = (a, b) => { for (const k in b) { if (b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] && typeof a[k] === "object" && !Array.isArray(a[k])) merge(a[k], b[k]); else a[k] = b[k]; } return a; };
+const TAG = { relate: ["RELATE", RELATE], model: ["VLM", MODEL], p57: ["P57", P57], check: ["CHECK", CHECK], anim: ["ANIM", CHECK] };
+function outcomeSummary(o) {
+  const completed = o.accepted === true && o.run_completed === true;
+  const photoMet = completed && o.geometry_verified === true && o.pose_finished === true && o.target_accepted === true && o.model_assessed_visual_outcome === "met";
+  const title = !completed ? (o.retained_candidate ? "Retained candidate · incomplete" : "P57 run incomplete")
+    : o.photo ? (photoMet ? "Photo match accepted by model review" : "Photo match unresolved") : "P57 run accepted";
+  const evidence = o.geometry_verified ? "Retained paper geometry verified." : "Retained paper geometry has not been verified.";
+  const review = o.photo ? (photoMet ? "The model's final photo review reports the target met."
+    : `Photo acceptance is unresolved${o.pose_finished === false ? "; posing did not reach its acceptance handoff" : ""}.`) : "";
+  const reason = !completed ? (o.reason || o.worker_status || o.status || "Completion not established.") : "";
+  return {title, text: [evidence, review, reason, o.photo ? "Relate's checks and branch counts describe its separate tree pose." : ""].filter(Boolean).join(" ")};
+}
+function poseRefusalText(row) {
+  const seam = row.seams || {}, parts = [`Refused ${nice(row.branch || "branch")}: ${row.refusal || "candidate rejected"}`];
+  if (row.rolled_back) parts.push("rolled back; retained paper unchanged");
+  if (seam.torn > 0) parts.push(`${seam.torn} shared material points would separate`);
+  if (Number.isFinite(seam.max_gap)) parts.push(`maximum gap ${Number(seam.max_gap.toPrecision(5))} grid units`);
+  if (row.turned === 0) parts.push("no paper moved");
+  return parts.join(" · ");
+}
+const L = norm([-0.55, 1.0, 0.62]);   // the key light
+
+// ================================================================ the scene: everything the data decides
+// Built again whenever data arrives, so a live run can show each stage as soon as it is computed.
+// Stages whose data has not arrived yet hold the timeline at their start.
+const SIMS = new WeakMap();   // fold simulations, by the faces they fold
+function setup(D) {
+  const grid = D.square_grid || D.grid || 24, F = D.frame || [1, 0, 0, 1], LIFT = D.lift || 0.003;
+  const base2world = (u, v, w) => up([F[0] * u + F[1] * v, F[2] * u + F[3] * v, w]);
+
+  // ---------------------------------------------------------------- tree
+  const B = D.tree ? D.tree.branches : [], byName = Object.fromEntries(B.map(b => [b.name, b]));
+  const hueOf = {}; B.forEach((b, i) => { hueOf[b.name] = (i * 360 / B.length + 18) % 360; });
+  const colOf = n => n && hueOf[n] != null ? hsl(hueOf[n], 28, 66) : [0.8, 0.78, 0.72];
+  const joint = {}, order = [];
+  if (D.tree) {
+    joint[D.tree.root] = [D.root_x ?? 0, -0.5, 0];
+    const q = [D.tree.root], seen = new Set(q);
+    while (q.length) { const j = q.shift(); for (const b of B.filter(b => b.start === j)) {
+      const az = b.azimuth_angle * Math.PI / 180, el = b.elevation_angle * Math.PI / 180, s = joint[j];
+      joint[b.end] = [s[0] + b.length * Math.cos(el) * Math.cos(az), s[1] + b.length * Math.cos(el) * Math.sin(az), s[2] + b.length * Math.sin(el)];
+      order.push(b.name); if (!seen.has(b.end)) { seen.add(b.end); q.push(b.end); } } }
+  }
+  const jointW = Object.fromEntries(Object.entries(joint).map(([k, v]) => [k, up(v)]));
+
+  // ---------------------------------------------------------------- paper: faces and the hinge tree
+  const V = Object.fromEntries(Object.entries(D.vertices || {}).map(([k, v]) => [+k, v]));
+  const hasFaces = !!(D.faces && D.faces.length);
+  const faces = hasFaces ? [...D.faces].sort((a, b) => a.depth - b.depth) : [];
+  const faceById = Object.fromEntries(faces.map(f => [f.id, f]));
+  if (D.face_layers) for (const f of faces) f.layer = D.face_layers[f.id] ?? f.layer;
+  const NL = Math.max(1, faces.length);
+  const idRank = {}; [...faces].sort((a, b) => a.id - b.id).forEach((f, i) => { idRank[f.id] = (i * 37) % NL; });
+  const layerOf = f => f.layer ?? idRank[f.id];   // before Relate solves the order, a display-only spread
+  for (const f of faces) {
+    f.cen = f.corners.reduce((a, c) => [a[0] + V[c][0] / f.corners.length, a[1] + V[c][1] / f.corners.length], [0, 0]);
+    if (f.parent == null) continue;
+    const [x1, y1, x2, y2] = f.line, d = norm([x2 - x1, y2 - y1, 0]);
+    const left = d[0] * (f.cen[1] - y1) - d[1] * (f.cen[0] - x1) > 0;
+    f.axis = d; f.apt = [x1, y1, 0];
+    f.sign = (f.m === "V" ? 1 : -1) * (left ? 1 : -1);  // valleys rise toward the paper's front
+  }
+  // Compose the hinge reflections along the hinge tree. At phi = 1 every hinge has turned 180 degrees:
+  // exactly Relate's folded base. (Only the end state is used; see simFold for the motion in between.)
+  const maxDepth = hasFaces ? Math.max(...faces.map(f => f.depth)) : 1, FW = 2.4;
+  function foldFaces(phi) {
+    const A = {}, P0 = phi * (maxDepth - 1 + FW);
+    for (const f of faces) {
+      if (f.parent == null) { A[f.id] = { R: [1, 0, 0, 0, 1, 0, 0, 0, 1], t: [0, 0, 0] }; continue; }
+      const a = ease((P0 - (maxDepth - f.depth)) / FW);
+      const P = A[f.parent], Rh = rodrigues(f.axis, f.sign * a * Math.PI), th = sub(f.apt, mv(Rh, f.apt));
+      A[f.id] = { R: mm(P.R, Rh), t: add(mv(P.R, th), P.t) };
+    }
+    const acc = {};
+    for (const f of faces) for (const c of f.corners) {
+      const p = add(mv(A[f.id].R, [V[c][0], V[c][1], 0]), A[f.id].t);
+      const a = acc[c] || (acc[c] = [0, 0, 0, 0]); a[0] += p[0]; a[1] += p[1]; a[2] += p[2]; a[3]++;
+    }
+    const pos = {}; for (const k in acc) pos[k] = [acc[k][0] / acc[k][3], acc[k][1] / acc[k][3], acc[k][2] / acc[k][3]];
+    return pos;
+  }
+  const flatPos = hasFaces ? foldFaces(0) : Object.fromEntries(Object.entries(V).map(([k, v]) => [k, [v[0], v[1], 0]]));
+  const folded = hasFaces ? foldFaces(1) : flatPos;
+  const faceAdj = [], hingeEdges = []; { const e = {}; for (const f of faces) f.corners.forEach((c, i) => {
+    const d = f.corners[(i + 1) % f.corners.length], k = c < d ? c + "," + d : d + "," + c; (e[k] = e[k] || []).push(f.id); });
+    for (const k in e) if (e[k].length === 2) { faceAdj.push(e[k]); hingeEdges.push([...k.split(",").map(Number), ...e[k]]); } }
+  const square = [[0, 0], [grid, 0], [grid, grid], [0, grid]];
+
+  // The motion in between: a small paper simulation, computed once. A box-pleated base cannot fold one
+  // hinge at a time without tearing, so every crease turns together toward its mountain or valley angle,
+  // and a gentle pull, growing as the fold proceeds, draws the sheet onto Relate's exact folded base.
+  // After every step each face is set back to its flat shape and each edge to its length, so the paper
+  // turns at its creases and overlaps but barely stretches and does not crumple. Frames are then spaced by how far the paper moves, so the fold keeps an even pace.
+  // The page's illustration, not a Relate computation.
+  const SIMN = 60, SETTLE = 16, ITER = 40, KEEP = 4, NFRAME = 300;
+  const STRETCH = 0.10;   // an edge may stretch or shrink this much freely; only beyond it is it pulled back
+  // A demo that carries COrigami's Act I frames (solved offline by its own solver, motion/act1.py) plays
+  // those instead: they start on the flat sheet and end on this same folded base.
+  // A live run sends its frames after the faces: until they come (or fail), the fold waits and nothing is simulated.
+  const motionDue = D.live && !D.act1 && D.motion_error == null && !D.finished && !D.failed;
+  const cached = SIMS.get(D.faces);
+  const sim = !hasFaces || motionDue ? null : cached && (cached.act1 || !D.act1) ? cached
+    : SIMS.set(D.faces, D.act1 ? act1Frames() : simulateFold()).get(D.faces);
+  function act1Frames() {
+    // COrigami's schedule encoding (docs/js/fold.js decodeAct1CoordsQ): two radix-41 characters per coordinate
+    const A = D.act1, nf = 3 * A.nV, s = A.act1DeltaQ, AL = "0123456789!#$%&()*+,-./:;<=>?@[]^_`'|{}~ ", lut = {};
+    for (let i = 0; i < AL.length; i++) lut[AL[i]] = i;
+    const lo = A.act1Bounds.slice(0, 3), step = [0, 1, 2].map(q => (A.act1Bounds[q + 3] - lo[q]) / 1680);
+    const ids = [...new Set(faces.flatMap(f => f.corners))];
+    const pick = at => { const P = new Float32Array(3 * ids.length); ids.forEach((id, j) => { for (let q = 0; q < 3; q++) P[3 * j + q] = at(id, q); }); return P; };
+    const frames = [pick((id, q) => flatPos[id][q])];
+    for (let k = 0, m = s.length / 2 / nf; k < m; k++)
+      frames.push(pick((id, q) => { const p = 2 * (k * nf + 3 * id + q); return lo[q] + step[q] * (lut[s[p]] * 41 + lut[s[p + 1]]); }));
+    if (!A.includesBaseFrame) frames.push(pick((id, q) => folded[id][q]));
+    console.info(`Fold illustration (COrigami Act I solver ${A.commit.slice(0, 7)}, strategy ${A.strategy}, not Relate): ${frames.length} frames, ` +
+      `edge stretch max ${A.readback.max_edge_stretch_pct}%, end error ${A.end_err_deg} deg${A.within_gate ? "" : " (outside its 15 deg gate; the last frames are pulled onto the base)"}`);
+    return { ids, frames, act1: true };
+  }
+  function simulateFold() {
+    const t0 = performance.now(), ids = [...new Set(faces.flatMap(f => f.corners))], ix = new Map(ids.map((id, i) => [id, i])), n = ids.length;
+    const X = new Float64Array(3 * n), Y = new Float64Array(3 * n);
+    ids.forEach((id, i) => { X[3 * i] = V[id][0]; X[3 * i + 1] = V[id][1]; for (let q = 0; q < 3; q++) Y[3 * i + q] = folded[id][q]; });
+    const kind = {}; for (const [a, b, m] of D.creases || []) kind[a < b ? a + "," + b : b + "," + a] = m;
+    const sides = {};
+    for (const f of faces) {
+      let c = f.corners; const ar = c.reduce((s, x, i) => { const y = c[(i + 1) % c.length]; return s + V[x][0] * V[y][1] - V[y][0] * V[x][1]; }, 0);
+      if (ar < 0) c = [...c].reverse();   // counter-clockwise: each triangle lies left of its directed edges
+      for (let i = 1; i < c.length - 1; i++) { const tri = [c[0], c[i], c[i + 1]];
+        for (let j = 0; j < 3; j++) { const a = tri[j], b = tri[(j + 1) % 3], k = a < b ? a + "," + b : b + "," + a;
+          (sides[k] = sides[k] || []).push([ix.get(a), ix.get(b), ix.get(tri[(j + 2) % 3])]); } }
+    }
+    const Ls = [], Hs = [];
+    for (const k in sides) { const [s1, s2] = sides[k], [a, b] = s1;
+      Ls.push(a, b, Math.hypot(X[3 * a] - X[3 * b], X[3 * a + 1] - X[3 * b + 1]));
+      if (s2) Hs.push(a, b, s1[2], s2[2], kind[k] === "V" ? -0.985 * Math.PI : kind[k] === "M" ? 0.985 * Math.PI : 0); }
+    const pin = new Uint8Array(n); for (const f of faces) if (f.parent == null) for (const c of f.corners) pin[ix.get(c)] = 1;
+    // turn point p about the axis through point o along unit e by angle th
+    const turn = (p, o, ex, ey, ez, th) => {
+      const vx = X[3 * p] - X[3 * o], vy = X[3 * p + 1] - X[3 * o + 1], vz = X[3 * p + 2] - X[3 * o + 2], c = Math.cos(th), s = Math.sin(th), k = (ex * vx + ey * vy + ez * vz) * (1 - c);
+      X[3 * p] = X[3 * o] + vx * c + (ey * vz - ez * vy) * s + ex * k;
+      X[3 * p + 1] = X[3 * o + 1] + vy * c + (ez * vx - ex * vz) * s + ey * k;
+      X[3 * p + 2] = X[3 * o + 2] + vz * c + (ex * vy - ey * vx) * s + ez * k; };
+    // each face's flat shape, about its centre: faces move as rigid pieces, so only the creases bend
+    const FLAT = faces.map(f => { const v = f.corners.map(c => ix.get(c)), m = v.length;
+      const mx = f.corners.reduce((s, c) => s + V[c][0], 0) / m, my = f.corners.reduce((s, c) => s + V[c][1], 0) / m;
+      return { v, r: f.corners.flatMap(c => [V[c][0] - mx, V[c][1] - my]) }; });
+    const ACC = new Float64Array(3 * n), CNT = new Uint16Array(n);
+    const rigid = () => {
+      ACC.fill(0); CNT.fill(0);
+      for (const { v, r } of FLAT) {
+        const m = v.length; let cx = 0, cy = 0, cz = 0;
+        for (const i of v) { cx += X[3 * i]; cy += X[3 * i + 1]; cz += X[3 * i + 2]; } cx /= m; cy /= m; cz /= m;
+        // the best rotation of the flat face onto its corners now: the polar factor of M = sum (x - c) r^T (3 x 2)
+        let a11 = 0, a12 = 0, a21 = 0, a22 = 0, a31 = 0, a32 = 0;
+        v.forEach((i, j) => { const dx = X[3 * i] - cx, dy = X[3 * i + 1] - cy, dz = X[3 * i + 2] - cz, rx = r[2 * j], ry = r[2 * j + 1];
+          a11 += dx * rx; a12 += dx * ry; a21 += dy * rx; a22 += dy * ry; a31 += dz * rx; a32 += dz * ry; });
+        const p = a11 * a11 + a21 * a21 + a31 * a31, q = a11 * a12 + a21 * a22 + a31 * a32, w = a12 * a12 + a22 * a22 + a32 * a32;
+        const det = Math.sqrt(Math.max(1e-18, p * w - q * q)), tr = Math.sqrt(Math.max(1e-18, p + w + 2 * det));
+        const s11 = (p + det) / tr, s12 = q / tr, s22 = (w + det) / tr, sd = s11 * s22 - s12 * s12 || 1e-18, i11 = s22 / sd, i12 = -s12 / sd, i22 = s11 / sd;
+        const ux = a11 * i11 + a12 * i12, uy = a21 * i11 + a22 * i12, uz = a31 * i11 + a32 * i12;
+        const vx = a11 * i12 + a12 * i22, vy = a21 * i12 + a22 * i22, vz = a31 * i12 + a32 * i22;
+        v.forEach((i, j) => { const rx = r[2 * j], ry = r[2 * j + 1];
+          ACC[3 * i] += cx + ux * rx + vx * ry; ACC[3 * i + 1] += cy + uy * rx + vy * ry; ACC[3 * i + 2] += cz + uz * rx + vz * ry; CNT[i]++; });
+      }
+      // a corner shared by several faces goes to the mean of where they put it
+      for (let i = 0; i < n; i++) if (!pin[i] && CNT[i]) for (let q = 0; q < 3; q++) X[3 * i + q] = ACC[3 * i + q] / CNT[i];
+    };
+    const raw = [Float32Array.from(X)];
+    for (let st = 1; st <= SIMN + SETTLE; st++) {
+      // the pull: 2% of the remaining gap per iteration from 5% of the way in, then rising to the full base
+      const phi = Math.min(1, st / SIMN), g = st <= SIMN ? 0.02 * clamp((phi - 0.05) / 0.95) : Math.pow(50, (st - SIMN) / SETTLE) / 50;
+      for (let it = 0; it < ITER; it++) {
+        for (let h = 0; h < Hs.length; h += 5) {
+          const a = Hs[h], b = Hs[h + 1], c = Hs[h + 2], d = Hs[h + 3];
+          const ux = X[3 * b] - X[3 * a], uy = X[3 * b + 1] - X[3 * a + 1], uz = X[3 * b + 2] - X[3 * a + 2], ul = Math.hypot(ux, uy, uz) || 1e-9;
+          const ex = ux / ul, ey = uy / ul, ez = uz / ul;
+          const cx = X[3 * c] - X[3 * a], cy = X[3 * c + 1] - X[3 * a + 1], cz = X[3 * c + 2] - X[3 * a + 2];
+          const dx = X[3 * d] - X[3 * b], dy = X[3 * d + 1] - X[3 * b + 1], dz = X[3 * d + 2] - X[3 * b + 2];
+          // normals: (b - a) x (c - a) for the left face, (a - b) x (d - b) for the right one
+          const ax = uy * cz - uz * cy, ay = uz * cx - ux * cz, az = ux * cy - uy * cx;
+          const bx = -uy * dz + uz * dy, by = -uz * dx + ux * dz, bz = -ux * dy + uy * dx;
+          const th = Math.atan2(ex * (ay * bz - az * by) + ey * (az * bx - ax * bz) + ez * (ax * by - ay * bx), ax * bx + ay * by + az * bz);
+          const del = 0.05 * clamp(Hs[h + 4] * phi - th, -0.05, 0.05);
+          if (!pin[d]) turn(d, a, ex, ey, ez, pin[c] ? 2 * del : del);
+          if (!pin[c]) turn(c, a, ex, ey, ez, pin[d] ? -2 * del : -del);
+        }
+        if (g > 0) for (let i = 0; i < n; i++) if (!pin[i]) for (let q = 0; q < 3; q++) X[3 * i + q] += g * (Y[3 * i + q] - X[3 * i + q]);
+        for (let rr = 0; rr < 2; rr++) rigid();
+        for (let rep = 0; rep < 4; rep++) for (let l = 0; l < Ls.length; l += 3) {
+          const a = Ls[l], b = Ls[l + 1]; if (pin[a] && pin[b]) continue;
+          const vx = X[3 * b] - X[3 * a], vy = X[3 * b + 1] - X[3 * a + 1], vz = X[3 * b + 2] - X[3 * a + 2], cur = Math.hypot(vx, vy, vz) || 1e-9;
+          const L0 = Ls[l + 2], k = (cur - clamp(cur, L0 * (1 - STRETCH), L0 * (1 + STRETCH))) / cur; if (!k) continue;
+          const wa = pin[a] ? 0 : pin[b] ? 1 : 0.5, wb = pin[b] ? 0 : pin[a] ? 1 : 0.5;
+          X[3 * a] += vx * k * wa; X[3 * a + 1] += vy * k * wa; X[3 * a + 2] += vz * k * wa;
+          X[3 * b] -= vx * k * wb; X[3 * b + 1] -= vy * k * wb; X[3 * b + 2] -= vz * k * wb;
+        }
+        if ((it + 1) % KEEP === 0) raw.push(Float32Array.from(X));
+      }
+    }
+    raw.push(Float32Array.from(Y));
+    // respace the frames evenly by the paper's mean movement
+    const cum = [0]; for (let r = 1; r < raw.length; r++) { let d = 0; const A = raw[r - 1], Bf = raw[r];
+      for (let i = 0; i < n; i++) d += Math.hypot(Bf[3 * i] - A[3 * i], Bf[3 * i + 1] - A[3 * i + 1], Bf[3 * i + 2] - A[3 * i + 2]);
+      cum.push(cum[r - 1] + d / n); }
+    const frames = []; let r = 0, stretch = 0, mean = 0;
+    for (let j = 0; j < NFRAME; j++) {
+      const L = cum[cum.length - 1] * j / (NFRAME - 1); while (r < raw.length - 2 && cum[r + 1] < L) r++;
+      const k = clamp((L - cum[r]) / ((cum[r + 1] - cum[r]) || 1)), A = raw[r], Bf = raw[r + 1], P = new Float32Array(3 * n);
+      for (let i = 0; i < 3 * n; i++) P[i] = A[i] + (Bf[i] - A[i]) * k;
+      let sum = 0; for (let l = 0; l < Ls.length; l += 3) { const a = Ls[l], b = Ls[l + 1];
+        const e = Math.abs(Math.hypot(P[3 * b] - P[3 * a], P[3 * b + 1] - P[3 * a + 1], P[3 * b + 2] - P[3 * a + 2]) - Ls[l + 2]) / Ls[l + 2]; stretch = Math.max(stretch, e); sum += e; }
+      mean = Math.max(mean, sum / (Ls.length / 3)); frames.push(P);
+    }
+    console.info(`Fold illustration (paper simulation, not Relate): edge stretch max ${(100 * stretch).toFixed(1)}%, worst frame mean ${(100 * mean).toFixed(2)}%, ${Math.round(performance.now() - t0)} ms`);
+    return { ids, frames };
+  }
+  function simFold(phi) {
+    if (!sim || phi <= 0) return flatPos;
+    const N = sim.frames.length, x = clamp(phi) * (N - 1), i = Math.min(N - 2, Math.floor(x)), k = x - i, A = sim.frames[i], B = sim.frames[i + 1], out = {};
+    sim.ids.forEach((c, j) => { out[c] = [lerp(A[3 * j], B[3 * j], k), lerp(A[3 * j + 1], B[3 * j + 1], k), lerp(A[3 * j + 2], B[3 * j + 2], k)]; });
+    return out;
+  }
+
+  // ---------------------------------------------------------------- pieces: Relate's folds, replayed
+  const folds = (D.folds || []).map(f => ({ ...f, ax: up(f.axis), ap: up(f.apt), th: f.turn * Math.PI / 180 }));
+  const NF = folds.length || 24;
+  // Relate's posed pieces, exactly. Coincident layers are ordered by a depth bias when drawn (see drawPaper),
+  // not lifted apart: a lift would turn with each flap about an axis below it and open every crease.
+  const pieces = (D.pieces || []).map(p => ({ ...p, start: p.base.map(([x, y]) => base2world(x, y, 0)), end: p.xyz.map(up),
+    layer: layerOf(faceById[p.f] || {}), orient: Math.sign(p.base.reduce((s, q, i) => { const r = p.base[(i + 1) % p.base.length]; return s + q[0] * r[1] - r[0] * q[1]; }, 0)) || 1 }));
+  function posePiece(p, T) {
+    let v = p.start;
+    for (const k of p.folds) { const phi = clamp(T - k); if (phi <= 0) break;
+      const f = folds[k], R = rodrigues(f.ax, phi * f.th); v = v.map(q => add(mv(R, sub(q, f.ap)), f.ap)); }
+    return v;
+  }
+  if (pieces.length) { let e = 0; for (const p of pieces) posePiece(p, NF).forEach((q, i) => { e = Math.max(e, Math.hypot(...sub(q, p.end[i]))); });
+    console.info("Replay of Relate's folds vs Relate's posed pieces, max difference (grid):", e.toExponential(2)); }
+
+  // ---------------------------------------------------------------- shaping (recorded from the hybrid)
+  const SHP = D.shaping;
+  const shapedStart = SHP ? SHP.start.map(up) : [], shapedEnd = SHP ? SHP.end.map(up) : [];
+  // Each shaped face lies in one of Relate's pieces on the paper; it takes that piece's layer and the
+  // piece's "up", so coincident shaped layers draw in a fixed order instead of fighting for depth.
+  const area2 = P => P.reduce((s, q, i) => { const r = P[(i + 1) % P.length]; return s + q[0] * r[1] - r[0] * q[1]; }, 0);
+  const inside = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+    const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const shpOrder = (SHP && pieces.length) ? SHP.faces.map(f => {
+    const P = f.map(v => SHP.paper[v]), x = P.reduce((a, q) => a + q[0], 0) / P.length, y = P.reduce((a, q) => a + q[1], 0) / P.length;
+    let p = pieces.find(q => inside(q.paper, x, y));
+    if (!p) { let best = 1e9; for (const q of pieces) { const cx = q.paper.reduce((a, r) => a + r[0], 0) / q.paper.length - x, cy = q.paper.reduce((a, r) => a + r[1], 0) / q.paper.length - y;
+      if (cx * cx + cy * cy < best) { best = cx * cx + cy * cy; p = q; } } }
+    return { layer: p.layer, orient: p.orient * (Math.sign(area2(P)) || 1) * (Math.sign(area2(p.paper)) || 1) };
+  }) : [];
+  const edited = new Set((SHP?.steps || []).map(s => s.arguments?.element_name).filter(Boolean));
+  const edits = (SHP?.steps || []).filter(s => s.phase !== "posing" && s.tool && s.arguments?.element_name)
+    .map(s => `${nice(s.tool)} on ${nice(s.arguments.element_name)}`);
+
+  // ---------------------------------------------------------------- stages
+  const R = D.report || {}, C = R.checks || {}, d = R.derived, sv = R.solver, P = D.p57;
+  const word = D.prompt?.text || D.name || "the prompt";
+  const supplied = !D.live && !D.prompt;   // a demo that starts from a given tree, not from a prompt
+  const POSE0 = 37, FOLDDT = 0.55, POSE1 = POSE0 + NF * FOLDDT + 0.6;
+  const withShape = !!SHP || (!!D.live && !!D.photo && !D.finished);
+  const END0 = withShape ? POSE1 + 5 : POSE1;
+  const STAGES = [
+    supplied
+      ? { id: "prompt", a: 0, b: 3, who: "Tree", c: MODEL, title: "A tree to fold", need: true,
+          text: () => `This demo starts from a supplied ${B.length}-branch tree, not from a prompt: a length and a direction for every limb.` }
+      : { id: "prompt", a: 0, b: 3, who: "VLM", c: MODEL, title: "A word becomes a tree", need: true,
+          text: () => `The VLM reads “${word}” and writes ${B.length ? `a ${B.length}-branch tree` : "a tree"}: a length and a direction for every limb.` },
+    { id: "tree", a: 3, b: 8, who: "model → P57", c: MODEL, title: "The tree", need: !!D.tree,
+      text: () => supplied ? `Each branch keeps its requested length on the paper.`
+                           : `Each branch keeps its requested length on the paper. The tree is the only thing the model decides about the structure.` },
+    { id: "pack", a: 8, b: 13.5, who: "P57", c: P57, title: "Packing the square", need: !!D.packing,
+      text: () => `P57 gives every branch a strip of one uncut ${grid} × ${grid} square, flaps rooted at their joints.` },
+    { id: "creases", a: 13.5, b: 17, who: "P57", c: P57, title: "The crease pattern", need: !!D.creases,
+      text: () => `Mountains in ink, valleys dashed in indigo: ${D.creases.length} creases. Relate computes the base, layers and tree pose alongside P57's shaping.` },
+    { id: "graph", a: 17, b: 21, who: "Relate", c: RELATE, title: "The paper becomes a graph", relate: true, need: hasFaces,
+      text: () => `Faces become nodes and creases become hinges. A shortest-path query finds, for every face, its route of hinges to the first face.`,
+      code: "MATCH p = shortestPath((root)-[:HINGE*0..]-(f))" },
+    { id: "fold", a: 21, b: 28, who: "Relate", c: RELATE, title: "Fold the base", relate: true, need: hasFaces && !motionDue,
+      text: () => `Each face's place is the product of the crease reflections along its path, composed in Cypher with reduce. Every hinge must agree; Kawasaki and Maekawa must hold.`,
+      code: "reduce(m = identity, h IN relationships(p) | m ∘ h.R)" },
+    { id: "layers", a: 28, b: 32, who: "Relate", c: RELATE, title: "Which layers touch", relate: true, need: !!d,
+      text: () => `Cypher finds every pair of overlapping faces and every crease that runs through a third face or lies on another crease.`,
+      code: "(:Face)-[:OVERLAPS]->(:Face)   (:Constraint {kind:'taco_tortilla'})" },
+    { id: "order", a: 32, b: 37, who: "Relate", c: RELATE, title: "Solve the stacking", relate: true, need: !!D.face_layers,
+      text: () => `Propagation and backtracking over the graph put the ${NL} layers in an order that every constraint accepts. A plane cuts the closed base; its section, magnified beside it, shows each layer of paper in the solved order, joined round every crease.`,
+      code: "f.rel[j] = 1 above · 2 below · 0 open" },
+    { id: "pose", a: POSE0, b: POSE1, who: "Relate", c: RELATE, title: "The tree pose", relate: true, need: pieces.length > 0,
+      text: () => `Relate walks the tree and folds each flap about a crease past its joint, toward the direction the tree asks for. It rolls back candidates that separate shared paper or move no paper.${D.pose_attempts ? ` ${D.pose_attempts.accepted_folds} folds retained; ${D.pose_attempts.refused_fold_attempts} fold attempts refused.` : ""}`,
+      code: "axis = n × (target − current) · Rodrigues · Sutherland–Hodgman" },
+    ...(withShape ? [{ id: "shape", a: POSE1, b: POSE1 + 5, who: "P57 · VLM recorded", c: MODEL, title: "The retained photo candidate", need: !!SHP,
+      text: () => `This is the final paper retained by P57's photo-guided run. Retention alone does not establish photo acceptance. ${SHP?.fit?.mode === "emitted_photo_world_frame" ? "The emitted whole-body attitude is preserved." : "Its frame is fitted to Relate for this display."} The transition is a display morph, not a verified folding path.` }] : []),
+    { id: "done", a: END0, b: END0 + 7, who: "Result", c: INK, title: D.outcome ? outcomeSummary(D.outcome).title : "One uncut square", need: !D.live || !!D.finished,
+      text: () => D.outcome ? outcomeSummary(D.outcome).text : C.paper != null ? `${fmt(C.paper)} squares of paper, no cuts, ${C.torn} tears at ${C.shared_points} shared points; ${C.branches_on_target}/${C.branches} branches have some paper on target in Relate's tree pose.` : "" },
+  ];
+  const TEND = STAGES.at(-1).b;
+  const waitOn = STAGES.find(s => !s.need);
+  const limit = waitOn ? waitOn.a : Infinity;
+  const stageAt = t => STAGES.find(s => t < s.b) || STAGES.at(-1);
+
+  // ---------------------------------------------------------------- log
+  const ms = k => D.timing?.[k] != null ? `${D.timing[k] < 10 ? D.timing[k].toFixed(1) : Math.round(D.timing[k])} ms` : "";
+  const LOG = [], log = (t, k, txt, m, q) => LOG.push([t, k, txt, m, q]);
+  if (supplied) log(0.4, "model", `Tree supplied: <b>${esc(R.tree_name || word)}</b>, no prompt`);
+  else log(0.4, "model", `Prompt <b>“${esc(word)}”</b> sent to the <b>VLM</b>`, esc(D.generation?.model || D.prompt?.model || ""));
+  if (D.tree) {
+    log(2.7, "model", `Tree: <b>${B.length} branches</b>, ${Object.keys(joint).length} joints`, D.generation ? `${fmt(D.generation.tokens)} tok · ${Math.round(D.generation.seconds)} s` : "");
+    log(4.2, "p57", `Lengths: ${B.map(b => b.length).join(" · ")}`);
+  }
+  if (D.packing) {
+    log(8.2, "p57", `Packing · <b>${esc(D.packing_method || "native")}</b>`);
+    log(12.6, "p57", `<b>${D.packing.length} strips</b> on one ${grid} × ${grid} square, every length kept`);
+  }
+  if (D.creases) {
+    log(13.8, "p57", `Signed crease pattern: <b>${D.creases.length} creases</b>`);
+    log(16.2, "p57", `Hands over: crease pattern and which branch owns each piece`);
+    const G0 = R.graph_loaded || R.graph;
+    if (G0) log(17.1, "relate", `CREATE <b>${G0.Vertex}</b> Vertex · <b>${G0.Face}</b> Face · <b>${G0.Piece}</b> Piece`, R.load_seconds != null ? `${Math.round(R.load_seconds * 1000)} ms` : "");
+  }
+  if (hasFaces) {
+    log(18.9, "relate", `shortestPath hinge tree, deepest route <b>${R.fold?.deepest_path}</b> hinges`, "", "HINGE_TREE");
+    log(21.2, "relate", `<b>FOLD_BASE</b>: reflections composed along every route`, ms("fold_base"), "FOLD_BASE");
+    log(25.4, "relate", `<b>${C.hinges_ok}/${C.hinges}</b> hinges agree`, ms("closure"), "CLOSURE");
+    log(26.4, "relate", `Kawasaki and Maekawa <b>${C.vertex_ok}/${C.vertices}</b> vertices`, ms("kawasaki_maekawa"), "VERTEX_RULES");
+  }
+  if (P && P.fold_max_difference != null) log(27.3, "check", `P57's exact fold readback differs by ${Number(P.fold_max_difference).toExponential(1)}`);
+  if (d) {
+    log(28.3, "relate", `<b>${fmt(d.overlaps.pairs)}</b> overlapping face pairs`, ms("overlaps"), "OVERLAPS");
+    log(29.4, "relate", `<b>${d.fixed.fixed}</b> crease orders`, ms("fixed_orders"), "FIXED_ORDERS");
+    log(30.2, "relate", `<b>${fmt(d.taco_tortilla.constraints)}</b> taco–tortilla constraints`, ms("taco_tortilla"), "TACO_TORTILLA");
+    log(31.0, "relate", `<b>${fmt(d.taco_taco.constraints)}</b> taco–taco constraints`, ms("taco_taco"), "TACO_TACO");
+  }
+  if (P?.layers) { const L2 = P.layers, off = ["overlaps", "taco_tortilla", "taco_taco"].reduce((s, k) => s + L2[k].only_relate + L2[k].only_p57, 0);
+    log(31.7, "check", off ? `Differs from P57's certificate in ${off} items` : `Identical to P57's certificate`); }
+  if (sv) {
+    log(32.3, "relate", `Solving: constraint and transitivity passes over Face nodes`, "", "CONSTRAINT_PASS");
+    log(35.6, "relate", `Order found: <b>${sv.passes}</b> passes · <b>${sv.decisions}</b> guesses · <b>${sv.backtracks}</b> backtracks`, `${sv.seconds} s`);
+    if (C.layer_constraints != null) log(35.9, "relate", `<b>${fmt(C.layer_ok)}/${fmt(C.layer_constraints)}</b> layer constraints met`);
+  }
+  if (P?.order) log(36.4, "check", P.order.p57_checker_valid ? `P57's checker accepts it · ${P.order.errors} errors` : `P57's checker rejects it · ${P.order.errors} errors`);
+  folds.forEach((f, k) => log(POSE0 + k * FOLDDT + 0.05, "relate", `Fold ${k + 1}: <b>${esc(nice(f.b))}</b> · ${esc(f.how)} ${Math.round(f.turn * 10) / 10}°`, `${f.turned} pcs`, k === 0 ? "TURN" : k === 1 ? "SPLIT" : k === 2 ? "ROTATE" : null));
+  (D.pose_refusals || []).forEach(row => log(POSE1 - 0.6, "relate", esc(poseRefusalText(row)), `${row.fold_attempts} refused attempts`));
+  if (D.pose_attempts) log(POSE1 - 0.5, "relate", `<b>${D.pose_attempts.accepted_folds}</b> folds retained · <b>${D.pose_attempts.refused_fold_attempts}</b> fold attempts refused`);
+  if (pieces.length) log(POSE1 - 0.4, "relate", `<b>${C.torn}</b> tears at ${C.shared_points} shared points · <b>${C.branches_on_target}/${C.branches}</b> branches have some paper on target`, ms("pose_seams"), "SEAMS");
+  if (SHP) {
+    SHP.steps.forEach((s, i) => log(POSE1 + 0.4 + i * 1.6, "model", `VLM ${esc(s.phase)}: <b>${esc(s.tool || s.disposition)}</b>${s.arguments && Object.keys(s.arguments).length ? " · " + esc(Object.values(s.arguments).map(brief).filter(Boolean).join(" · ")) : ""}${s.pose_score ? ` · pose ${esc(s.pose_score)}/10` : ""}`, "recorded"));
+    log(POSE1 + 4.6, "p57", `${SHP.added_creases} shaping crease segments, from the hybrid run`);
+  }
+  if (C.paper != null && (!D.live || D.finished)) log(END0 + 0.2, "check", `<b>${fmt(C.paper)}</b> squares · one uncut sheet`);
+  for (const e of D.liveLog || []) log(e.t, e.who, esc(e.text), e.real != null ? clockOf(e.real) : "");
+  if ((D.packing_attempts || []).length > 1) {
+    const first = D.packing_attempts[0];
+    log(8, "p57", `Packing retry: <b>${esc(D.requested_square_grid)} × ${esc(D.requested_square_grid)} → ${grid} × ${grid}</b>. ` +
+      `The first attempt ended ${esc(first.status || "unresolved")}${first.reason ? ": " + esc(first.reason) : ""}.`);
+  }
+  if (D.outcome) log(Math.min(END0 + 0.4, D.outcome.at ?? END0), "check",
+    `<b>${esc(outcomeSummary(D.outcome).title)}</b>: ${esc(outcomeSummary(D.outcome).text)}`);
+  if (D.failed) log(D.failed.at ?? limit, "check", `<b>Stopped</b> in ${esc(D.failed.where)}${D.failed.stage ? " · " + esc(nice(D.failed.stage)) : ""}: ${esc(D.failed.reason)}`);
+  LOG.sort((a, b) => a[0] - b[0]);
+
+  // ---------------------------------------------------------------- what the paper looks like at time t
+  // the base's stack is lifted apart while it folds and is studied, and settles flat before the pose
+  const faceLift = (f, t) => t < 21 ? 0 : LIFT * layerOf(f) * span(t, 21, 27.6) * (1 - span(t, 36.2, 36.9));
+  const bboxSheet = box(square.map(([u, v]) => base2world(u, v, 0)));
+  const bboxBase = hasFaces ? box(Object.values(folded).map(p => base2world(...p))) : bboxSheet;
+
+  // ---------------------------------------------------------------- the stacking, as a cross-section
+  // The folded base stays closed and still. A plane sweeps along it; the paper it cuts is the section: each
+  // face's cut, and the creases that join neighbouring faces, so the section is the sheet's own continuous edge.
+  const foldedW = Object.fromEntries(Object.entries(folded).map(([k, p]) => [k, base2world(...p)]));
+  const SA = bboxBase.hi[0] - bboxBase.lo[0] >= bboxBase.hi[2] - bboxBase.lo[2] ? 0 : 2, SQ = 2 - SA;
+  const cutAt = t => lerp(bboxBase.lo[SA] + 0.02, bboxBase.hi[SA] - 0.02, clamp((t - 33.3) / 3));
+  let sectionMemo = null;
+  function section(cut) {
+    if (sectionMemo && sectionMemo.cut === cut) return sectionMemo;
+    const at = (a, b) => { const A = foldedW[a], B = foldedW[b];
+      return (A[SA] - cut) * (B[SA] - cut) < 0 ? A[SQ] + (cut - A[SA]) / (B[SA] - A[SA]) * (B[SQ] - A[SQ]) : null; };
+    const segs = {};
+    for (const f of faces) { const qs = f.corners.map((c, i) => at(c, f.corners[(i + 1) % f.corners.length])).filter(q => q != null);
+      if (qs.length >= 2) segs[f.id] = [Math.min(...qs), Math.max(...qs)]; }
+    const joins = [];
+    for (const [a, b, f1, f2] of hingeEdges) if (segs[f1] && segs[f2]) { const q = at(a, b); if (q != null) joins.push([q, f1, f2]); }
+    return sectionMemo = { cut, segs, joins };
+  }
+  const scanAt = t => lerp(bboxBase.lo[0] - 1, bboxBase.hi[0] + 1, clamp((t - 28.2) / 3.4));
+  function paperState(t) {
+    const st = stageAt(t);
+    if (t < POSE0 || !pieces.length) {
+      if (!hasFaces) return { polys: [{ pts: square.map(([u, v]) => base2world(u, v, 0)), uv: square, tint: [0.8, 0.78, 0.72], ta: 0, glow: 0 }], pos: flatPos };
+      const phi = span(t, 21.4, 27.2), pos = t < 21 ? flatPos : phi >= 1 ? folded : simFold(phi);
+      const tint = t < 20.6 ? span(t, 12.4, 14.5) : 1 - span(t, 20.6, 21.4);   // plain paper while it folds
+      const sc = scanAt(t);
+      const polys = faces.map(f => {
+        const h = faceLift(f, t);
+        let glow = 0;
+        if (st.id === "layers") { const cx = f.corners.reduce((a, c) => a + base2world(...pos[c])[0], 0) / f.corners.length; glow = Math.exp(-((cx - sc) ** 2) / 0.6) * 0.9; }
+        if (st.id === "order" && D.face_layers) glow = section(cutAt(t)).segs[f.id] ? 0.32 * span(t, 32.3, 33) * (1 - span(t, 36.3, 37)) : 0;
+        if (st.id === "graph") glow = 0.12 * Math.max(0, Math.sin(Math.PI * clamp((t - 17) / 4)));
+        return { pts: f.corners.map(c => base2world(pos[c][0], pos[c][1], pos[c][2] + h)), uv: f.corners.map(c => V[c]),
+                 tint: colOf(f.owner), ta: 0.42 * tint, glow, layer: layerOf(f), up: true };
+      });
+      return { polys, pos };
+    }
+    if (t < POSE1 || !SHP) {
+      const T = (t - POSE0) / FOLDDT, cur = Math.floor(T);
+      const polys = pieces.map(p => {
+        const moving = p.folds.includes(cur) && T - cur < 1 ? Math.sin(Math.PI * clamp(T - cur)) : 0;
+        return { pts: posePiece(p, T), uv: p.paper, tint: colOf(p.b), ta: 0, glow: 0.55 * moving, layer: p.layer, orient: p.orient };
+      });
+      return { polys, T };
+    }
+    const k = span(t, POSE1 + 0.6, POSE1 + 4.2);
+    const polys = SHP.faces.map((f, i) => ({ pts: f.map(v => lerp3(shapedStart[v], shapedEnd[v], k)), uv: f.map(v => SHP.paper[v]), tint: colOf(SHP.owner[i]), ta: 0,
+      glow: edited.has(SHP.owner[i]) ? 0.5 * Math.sin(Math.PI * clamp((t - POSE1 - 0.6) / 3.6)) : 0, ...(shpOrder[i] || {}) }));
+    return { polys };
+  }
+
+  // ---------------------------------------------------------------- bounds for the camera and the shadow
+  const bboxTree = D.tree ? box(Object.values(jointW)) : bboxSheet;
+  // during the stacking the base sits high in the stage, leaving the lower half to the section
+  const bboxStack = { ...bboxBase, c: [bboxBase.c[0], bboxBase.c[1] - bboxBase.r * 0.55, bboxBase.c[2]] };
+  const yawS = SA === 0 ? 1.15 : 0.5;   // look at the cutting plane from three-quarters
+  const bboxCat = pieces.length ? box(pieces.flatMap(p => p.end)) : bboxBase;
+  const bboxShape = SHP ? box(shapedEnd) : bboxCat;
+  const all = box([bboxTree, bboxSheet, bboxStack, bboxCat, bboxShape].flatMap(b => [b.lo, b.hi]));
+  const floorY = Math.min(bboxCat.lo[1], bboxShape.lo[1], bboxTree.lo[1], bboxBase.lo[1]) - 0.08;
+  // A flat pose (every branch level) reads only from above, so the pose and shaping views look down
+  // on it by how flat it is; a pose that stands up keeps the low three-quarter view.
+  const flatness = b => clamp(1 - (b.hi[1] - b.lo[1]) / Math.max(1e-6, 0.5 * b.r));
+  const looking = (b, pitch) => lerp(pitch, 0.95, flatness(b));
+  // camera keyframes: [time, box, distance factor, yaw, pitch]
+  const KEYS = [
+    [0, bboxTree, 1.9, 0.75, 0.22], [3, bboxTree, 1.3, 0.45, 0.24], [7.6, bboxTree, 1.2, 0.2, 0.32],
+    [9.4, bboxSheet, 1.08, -0.15, 1.02], [13.5, bboxSheet, 1.02, 0.0, 1.12], [17, bboxSheet, 1.0, 0.12, 0.98],
+    [21, bboxSheet, 1.04, 0.2, 0.88], [25.2, bboxSheet, 1.1, 0.45, 0.72], [27.8, bboxBase, 1.0, 0.8, 0.78],
+    [31.6, bboxBase, 1.08, 1.05, 0.74], [33, bboxStack, 1.5, yawS, 0.3], [36.8, bboxStack, 1.5, yawS - 0.2, 0.26],
+    [POSE0 + 1.2, bboxCat, 1.2, 0.55, looking(bboxCat, 0.3)], [POSE1 - 2, bboxCat, 1.15, -0.15, looking(bboxCat, 0.24)],
+    [END0 - 4.2, bboxShape, 1.0, 0.28, looking(bboxShape, 0.12)], [TEND, bboxShape, 0.98, 0.42, looking(bboxShape, 0.14)]].sort((a, b) => a[0] - b[0]);
+  function cameraAt(t) {
+    let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1][0]) i++;
+    const a = KEYS[i], b = KEYS[i + 1], k = ease((t - a[0]) / Math.max(1e-6, b[0] - a[0]));
+    const yaw = lerp(a[3], b[3], k) + (t > TEND ? (t - TEND) * 0.12 : 0), pitch = lerp(a[4], b[4], k);
+    // while the paper folds, frame the paper itself: the square shrinks into the base and the camera follows
+    if (hasFaces && t > 21 && t < 27.8) { const f = foldFrame(span(t, 21.4, 27.2)); return { target: f.c, r: f.r * lerp(1.04, 1.0, span(t, 21.4, 27.2)), yaw, pitch }; }
+    return { target: lerp3(a[1].c, b[1].c, k), r: lerp(a[1].r * a[2], b[1].r * b[2], k), yaw, pitch };
+  }
+  let foldMemo = null;
+  function foldFrame(phi) {
+    if (foldMemo?.phi !== phi) { const pos = phi <= 0 ? flatPos : phi >= 1 ? folded : simFold(phi);
+      foldMemo = { phi, b: box(Object.values(pos).map(p => base2world(...p))) }; }
+    return foldMemo.b;
+  }
+  // light: one world-fixed orthographic projection over every state of the animation
+  const lightM = (() => {
+    const right = norm(cross([0, 1, 0], L).map((v, i) => v || [1, 0, 0][i])), upv = cross(L, right), rows = [right, upv, L];
+    const pts = []; for (const x of [all.lo[0], all.hi[0]]) for (const y of [floorY, all.hi[1]]) for (const z of [all.lo[2], all.hi[2]]) pts.push([x, y, z]);
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+    for (const p of pts) rows.forEach((r, i) => { const v = r[0] * p[0] + r[1] * p[1] + r[2] * p[2]; lo[i] = Math.min(lo[i], v); hi[i] = Math.max(hi[i], v); });
+    const s = lo.map((v, i) => 2 / (hi[i] - v + 0.2)); s[2] *= -1; const sh = lo.map((v, i) => -(v + hi[i]) / 2 * s[i]);
+    return new Float32Array([rows[0][0] * s[0], rows[1][0] * s[1], rows[2][0] * s[2], 0, rows[0][1] * s[0], rows[1][1] * s[1], rows[2][1] * s[2], 0,
+                             rows[0][2] * s[0], rows[1][2] * s[1], rows[2][2] * s[2], 0, sh[0], sh[1], sh[2], 1]);
+  })();
+  const floor = (() => { const fl = all.r * 2.2, c = bboxCat.c;
+    return new Float32Array([c[0] - fl, floorY, c[2] - fl, c[0] + fl, floorY, c[2] - fl, c[0] + fl, floorY, c[2] + fl, c[0] - fl, floorY, c[2] - fl, c[0] + fl, floorY, c[2] + fl, c[0] - fl, floorY, c[2] + fl]); })();
+
+  // ---------------------------------------------------------------- overlay effects (2D, projected with the same camera)
+  function overlay(t, vp, state) {
+    fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, H);
+    const pr = p => project(vp, p);
+    const pulse = 0.6 + 0.4 * Math.sin(t * 3 + performance.now() / 400);
+    if (!D.tree) { const [x0, y0, x1, y1] = stageRect(); dot([(x0 + x1) / 2, (y0 + y1) / 2], 2.5 + 2 * pulse, INK, 6, 0.75); return; }
+    // the tree: grows branch by branch, fades as the packing takes its place
+    const treeA = t < 9 ? 1 : 1 - span(t, 9, 11.5);
+    if (treeA > 0) {
+      fx.save(); fx.globalCompositeOperation = "multiply";
+      const rootP = pr(jointW[D.tree.root]);
+      if (t < 3.4) dot(rootP, 2.5 + 2.5 * pulse * span(t, 0.2, 1), INK, 10, span(t, 0, 0.6));
+      order.forEach((n, i) => {
+        const b = byName[n], g0 = 3.1 + i * Math.min(0.27, 4.2 / Math.max(1, order.length)), k = t > 9 ? 1 : span(t, g0, g0 + 0.7);
+        const A = jointW[b.start], Bp = jointW[b.end], e = lerp3(A, Bp, k);
+        const alpha = treeA;
+        if (k <= 0 || alpha <= 0) return;
+        glowLine(pr(A), pr(e), INK, 1.5, 4, alpha * 0.85);
+        if (k >= 1) dot(pr(Bp), 3.6, css(hsl(hueOf[n], 38, 52)), 6, alpha);
+        if (k > 0.6 && treeA > 0) { const m = pr(lerp3(A, Bp, 0.55)); if (m) { fx.save(); fx.globalCompositeOperation = "source-over"; fx.globalAlpha = alpha * 0.75 * span(t, g0 + 0.4, g0 + 0.9);
+          fx.font = "500 10.5px ui-monospace, Menlo, monospace"; fx.fillStyle = "#6d675d"; fx.fillText(nice(n), m[0] + 8, m[1] - 6); fx.restore(); } }
+      });
+      if (treeA > 0) dot(rootP, 3.4, INK, 6, treeA);
+      fx.restore();
+    }
+    // packing strips grow out of their roots, each linked to its branch by a dotted thread
+    if (t > 8 && t < 16 && D.packing) {
+      const fade = 1 - span(t, 13.6, 15.5);
+      D.packing.forEach((al, i) => {
+        const t0 = 8.4 + i * Math.min(0.42, 4 / Math.max(1, D.packing.length)), k = span(t, t0, t0 + 0.9); if (k <= 0) return;
+        const [x0, y0, x1, y1] = al.rects[0], r = al.roots[0];
+        let g = [x0, y0, x1, y1];
+        if (r) { if (r[0] === r[2]) { const fromLeft = Math.abs(r[0] - x0) < 1e-6; g = fromLeft ? [x0, y0, lerp(x0, x1, k), y1] : [lerp(x1, x0, k), y0, x1, y1]; }
+                 else { const fromBottom = Math.abs(r[1] - y0) < 1e-6; g = fromBottom ? [x0, y0, x1, lerp(y0, y1, k)] : [x0, lerp(y1, y0, k), x1, y1]; } }
+        for (const rect of al.rects.slice(0, 1).concat(k >= 1 ? al.rects.slice(1) : [])) {
+          const gg = rect === al.rects[0] ? g : rect; const c = [[gg[0], gg[1]], [gg[2], gg[1]], [gg[2], gg[3]], [gg[0], gg[3]]].map(p => pr(base2world(p[0], p[1], 0.01)));
+          if (c.some(q => !q)) continue;
+          fx.save(); fx.globalAlpha = 0.42 * fade; fx.fillStyle = css(colOf(al.branch)); fx.beginPath(); c.forEach((q, j) => fx[j ? "lineTo" : "moveTo"](q[0], q[1])); fx.closePath(); fx.fill();
+          fx.globalAlpha = 0.9 * fade; fx.lineWidth = 1; fx.strokeStyle = css(hsl(hueOf[al.branch] ?? 0, 30, 42)); fx.stroke(); fx.restore();
+        }
+        const thread = Math.sin(Math.PI * clamp((t - t0) / 1.4)), b = byName[al.branch];
+        if (thread > 0 && t < 12.5 && b) { const m = pr(lerp3(jointW[b.start], jointW[b.end], 0.5)), c = pr(base2world((x0 + x1) / 2, (y0 + y1) / 2, 0));
+          fx.save(); fx.globalCompositeOperation = "multiply"; glowLine(m, c, css(hsl(hueOf[al.branch], 34, 45)), 1, 0, thread * 0.8, [1, 4]); dot(c, 2.2, css(hsl(hueOf[al.branch], 34, 45)), 0, thread); fx.restore(); }
+        if (k > 0.3 && t < 13.6) { const c = pr(base2world((x0 + x1) / 2, (y0 + y1) / 2, 0)); if (c) { fx.save(); fx.globalAlpha = fade * 0.8 * span(t, t0 + 0.3, t0 + 0.8); fx.font = "500 10px ui-monospace, Menlo, monospace"; fx.fillStyle = "#3b352e"; fx.textAlign = "center"; fx.fillText(nice(al.branch), c[0], c[1] + 3); fx.restore(); } }
+      });
+    }
+    // creases: drawn in a sweep, then carried by the folding paper until they fade
+    if (t > 13.5 && t < 21.4 && D.creases && state.pos) {
+      const pos = state.pos, k0 = (t - 13.6) / 2.6, fade = 1 - span(t, 20.6, 21.4);
+      const swept = c => { const a = V[c[0]], b = V[c[1]]; return ((a[0] + b[0]) / 2 + (a[1] + b[1]) / 2) / (2 * grid); };
+      fx.save(); fx.globalCompositeOperation = "multiply"; fx.lineCap = "round";
+      // creases the sweep has passed draw as one stroke per kind; only those at its front glow, one by one
+      const plainM = new Path2D(), plainV = new Path2D();
+      for (const c of D.creases) {
+        const s = swept(c), on = clamp((k0 - s) * 6); if (on <= 0 || !pos[c[0]] || !pos[c[1]]) continue;
+        const a = pr(base2world(...pos[c[0]])), b = pr(base2world(...pos[c[1]])); if (!a || !b) continue;
+        const hot = Math.exp(-((k0 - s) ** 2) * 60);
+        if (on >= 1 && hot < 0.02) { const P = c[2] === "V" ? plainV : plainM; P.moveTo(a[0], a[1]); P.lineTo(b[0], b[1]); continue; }
+        glowLine(a, b, hot > 0.3 ? RELATE : c[2] === "M" ? MOUNTAIN : VALLEY, 0.9 + 0.8 * hot, 3 * hot, on * fade * (0.7 + 0.3 * hot), c[2] === "V" ? [4, 3] : null);
+      }
+      fx.globalAlpha = fade * 0.7; fx.lineWidth = 0.9;
+      fx.strokeStyle = MOUNTAIN; fx.stroke(plainM); fx.setLineDash([4, 3]); fx.strokeStyle = VALLEY; fx.stroke(plainV);
+      fx.restore();
+    }
+    // the graph: faces as nodes, hinges as edges; the shortest-path tree lights up from face 0
+    if (t > 16.6 && t < 21.4 && hasFaces) {
+      const a = span(t, 16.8, 17.6) * (1 - span(t, 20.6, 21.4)), wave = (t - 17.8) / 2.6 * (maxDepth + 1);
+      const cen = Object.fromEntries(faces.map(f => [f.id, pr(base2world(f.cen[0], f.cen[1], 0.04))]));
+      fx.save(); fx.globalCompositeOperation = "multiply";
+      const adj = new Path2D(), litTree = new Path2D(), seg = (P, p, q) => { if (p && q) { P.moveTo(p[0], p[1]); P.lineTo(q[0], q[1]); } };
+      for (const [x, y] of faceAdj) seg(adj, cen[x], cen[y]);
+      fx.save(); fx.globalAlpha = a * 0.16; fx.strokeStyle = INK; fx.lineWidth = 0.6; fx.stroke(adj); fx.restore();
+      for (const f of faces) if (f.parent != null) { const lit = clamp(wave - f.depth + 1);
+        if (lit >= 1) seg(litTree, cen[f.parent], cen[f.id]); else if (lit > 0) glowLine(cen[f.parent], cen[f.id], RELATE, 1.3, 6, a * lit); }
+      fx.save(); fx.globalAlpha = a; fx.strokeStyle = RELATE; fx.lineWidth = 1.3; fx.shadowColor = RELATE; fx.shadowBlur = 1.8; fx.stroke(litTree); fx.restore();
+      for (const f of faces) { const lit = clamp(wave - f.depth + 1), hot = Math.exp(-((wave - f.depth - 0.5) ** 2) * 1.2); dot(cen[f.id], 1.6 + 2.2 * hot, lit > 0 ? RELATE : INK, 8 * hot, a * (0.3 + 0.7 * lit)); }
+      fx.restore();
+    }
+    // the layer scan: a plane runs along the base
+    if (t > 28 && t < 32 && hasFaces) {
+      const x = scanAt(t), b = bboxBase, a = Math.sin(Math.PI * clamp((t - 28) / 4)), y0 = b.lo[1] - 0.4, y1 = b.hi[1] + 0.6, z0 = b.lo[2] - 0.7, z1 = b.hi[2] + 0.7;
+      const c = [[x, y0, z0], [x, y1, z0], [x, y1, z1], [x, y0, z1]].map(pr);
+      if (c.every(Boolean)) { fx.save(); fx.globalCompositeOperation = "multiply"; fx.globalAlpha = a * 0.07; fx.fillStyle = RELATE; fx.beginPath(); c.forEach((q, j) => fx[j ? "lineTo" : "moveTo"](q[0], q[1])); fx.closePath(); fx.fill();
+        fx.globalAlpha = a * 0.85; fx.strokeStyle = RELATE; fx.lineWidth = 1; fx.stroke(); fx.restore(); }
+    }
+    // the stacking: a plane cuts the closed base; its section is drawn magnified beside the model, every
+    // layer of paper at its solved height and joined round each crease, rising from one collapsed line
+    if (t > 32.2 && t < 37 && hasFaces && D.face_layers) {
+      const a = span(t, 32.3, 33) * (1 - span(t, 36.3, 37)), rise = span(t, 32.7, 33.7);
+      const cut = cutAt(t), sec = section(cut);
+      const P = (q, h) => { const p = [0, 0, 0]; p[SA] = cut; p[SQ] = q; p[1] = h; return pr(p); };
+      const qa = bboxBase.lo[SQ] - 0.3, qb = bboxBase.hi[SQ] + 0.3, top = bboxBase.hi[1] + 0.5;
+      const c = [P(qa, -0.1), P(qb, -0.1), P(qb, top), P(qa, top)];
+      fx.save(); fx.globalCompositeOperation = "multiply"; fx.lineCap = "round";
+      if (c.every(Boolean)) { fx.globalAlpha = a * 0.08; fx.fillStyle = RELATE; fx.beginPath(); c.forEach((q, j) => fx[j ? "lineTo" : "moveTo"](q[0], q[1])); fx.closePath(); fx.fill();
+        fx.globalAlpha = a * 0.85; fx.strokeStyle = RELATE; fx.lineWidth = 1; fx.stroke(); }
+      const [x0, y0, x1, y1] = stageRect(), w = Math.min(440, x1 - x0 - 8), h = Math.min(230, 0.46 * (y1 - y0));
+      const bx0 = (x0 + x1 - w) / 2, bx1 = bx0 + w, by1 = y1 - 18, by0 = by1 - h, pad = 12;
+      const X = q => bx0 + pad + (q - qa) / (qb - qa) * (w - 2 * pad);
+      // the cut layers, evenly spaced in their solved order (the order is Relate's; only the spacing is drawn)
+      const cutIds = Object.keys(sec.segs).sort((m, n) => layerOf(faceById[m]) - layerOf(faceById[n]));
+      const rank = Object.fromEntries(cutIds.map((id, i) => [id, i]));
+      const Y = f => by1 - pad - rise * rank[f.id] / Math.max(1, cutIds.length - 1) * (h - 2 * pad);
+      fx.globalAlpha = a * 0.6; fx.strokeStyle = RELATE; fx.lineWidth = 0.8;
+      for (const [x, y, sx, sy] of [[bx0, by0, 1, 1], [bx1, by0, -1, 1], [bx0, by1, 1, -1], [bx1, by1, -1, -1]]) {
+        fx.beginPath(); fx.moveTo(x + sx * 10, y); fx.lineTo(x, y); fx.lineTo(x, y + sy * 10); fx.stroke(); }
+      const tip = P((qa + qb) / 2, top);
+      if (tip) { fx.setLineDash([2, 4]); fx.beginPath(); fx.moveTo(tip[0], tip[1]); fx.lineTo(bx0, by0); fx.stroke(); fx.setLineDash([]); }
+      fx.globalAlpha = a * 0.85; fx.font = "500 10px ui-monospace, Menlo, monospace"; fx.fillStyle = "#6d675d";
+      fx.fillText("SECTION AT THE PLANE", bx0, by0 - 8); fx.fillText(`${cutIds.length} OF ${NL} LAYERS CUT, BOTTOM TO TOP`, bx0, by1 + 14);
+      for (const id in sec.segs) { const f = faceById[id], [q0, q1] = sec.segs[id];
+        glowLine([X(q0), Y(f)], [X(q1), Y(f)], css(hsl(hueOf[f.owner] ?? 20, 34, 38)), 1.1, 0, a * 0.95); }
+      fx.globalAlpha = a * 0.7; fx.strokeStyle = INK; fx.lineWidth = 0.8;
+      for (const [q, f1, f2] of sec.joins) {   // each crease curls the paper round to the next layer, outward
+        const s1 = sec.segs[f1], out = (s1[0] + s1[1]) / 2 > q ? -1 : 1, x = X(q), ya = Y(faceById[f1]), yb = Y(faceById[f2]);
+        fx.beginPath(); fx.moveTo(x, ya); fx.quadraticCurveTo(x + out * (4 + Math.min(34, 0.5 * Math.abs(ya - yb))), (ya + yb) / 2, x, yb); fx.stroke();
+      }
+      fx.restore();
+    }
+    // the pose: each crease axis is drawn while its fold turns
+    if (t >= POSE0 && t < POSE1 && state.T != null) {
+      const k = Math.floor(state.T); if (k >= 0 && k < folds.length) {
+        const f = folds[k], a = Math.sin(Math.PI * clamp(state.T - k)), L2 = 1.4;
+        fx.save(); fx.globalCompositeOperation = "multiply";
+        glowLine(pr(add(f.ap, scale(f.ax, -L2))), pr(add(f.ap, scale(f.ax, L2))), RELATE, 1.4, 6, a, [6, 4]);
+        dot(pr(f.ap), 2.6, RELATE, 4, a); fx.restore();
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------- caption counter
+  function counter(t, s) {
+    if (s.id === "layers" && d) { const k = clamp((t - 28) / 3.6); return `${fmt(Math.round(d.overlaps.pairs * k))} overlaps · ${fmt(Math.round((d.taco_tortilla.constraints + d.taco_taco.constraints) * clamp(k * 1.3 - .3)))} constraints`; }
+    if (s.id === "order" && sv) { const k = clamp((t - 32.3) / 3.3); return `pass ${Math.max(1, Math.round(sv.passes * k))} / ${sv.passes} · guesses ${Math.round(sv.decisions * k)} · backtracks ${Math.round(sv.backtracks * k)}`; }
+    if (s.id === "pose" && folds.length) { const k = Math.min(NF - 1, Math.max(0, Math.floor((t - POSE0) / FOLDDT))), f = folds[k];
+      return t < POSE0 ? "" : `fold ${k + 1} / ${NF} · ${nice(f.b)} · ${f.how} · ${Math.round(f.turn * 10) / 10}°`; }
+    if (s.id === "fold" && hasFaces) return `${Math.round(100 * clamp((t - 21.4) / 5.8))}% folded`;
+    return "";
+  }
+
+  return { D, STAGES, TEND, limit, waitOn, stageAt, LOG, paperState, overlay, cameraAt, counter, lightM, floor, all, bboxCat, POSE1, withShape, word };
+}
+
+// ================================================================ WebGL (independent of the data)
+const gl = $("gl").getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: true });
+const fx = $("fx").getContext("2d");
+const VS = `attribute vec3 a_p;attribute vec3 a_n;attribute vec2 a_uv;attribute vec4 a_tint;attribute float a_glow;attribute vec3 a_b;attribute float a_lb;
+uniform mat4 u_vp;uniform mat4 u_light;varying vec3 v_n;varying vec2 v_uv;varying vec4 v_tint;varying float v_glow;varying vec3 v_sh;varying vec3 v_w;varying vec3 v_b;
+void main(){gl_Position=u_vp*vec4(a_p,1.);gl_Position.z-=a_lb*3e-5*gl_Position.w;v_b=a_b;v_n=a_n;v_uv=a_uv;v_tint=a_tint;v_glow=a_glow;v_w=a_p;v_sh=(u_light*vec4(a_p,1.)).xyz*.5+.5;}`;
+const SHADOW = `uniform sampler2D u_shadow;uniform float u_texel;
+float unpack(vec4 c){return dot(c,vec4(1./16777216.,1./65536.,1./256.,1.))*(255./256.);}
+float vis(vec3 c,float bias,float rad){if(c.x<=0.||c.x>=1.||c.y<=0.||c.y>=1.)return 1.;float s=0.;
+for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){vec2 uv=c.xy+vec2(float(x),float(y))*u_texel*rad;float d=unpack(texture2D(u_shadow,uv));s+=d>.99999?1.:step(c.z-bias,d);}return s/25.;}`;
+const FS = `#extension GL_OES_standard_derivatives : enable
+precision highp float;varying vec3 v_n;varying vec2 v_uv;varying vec4 v_tint;varying float v_glow;varying vec3 v_sh;varying vec3 v_w;varying vec3 v_b;
+uniform vec3 u_eye;uniform vec3 u_L;uniform float u_alpha;uniform vec3 u_glowc;uniform float u_edge;${SHADOW}
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec3 n=normalize(v_n);if(!gl_FrontFacing)n=-n;vec3 V=normalize(u_eye-v_w);
+float key=max(dot(n,u_L),0.);float fill=max(dot(n,normalize(vec3(.7,.25,-.8))),0.);
+float sh=vis(v_sh,.0016+.003*(1.-abs(dot(n,u_L))),1.6);
+float rim=pow(1.-abs(dot(n,V)),3.);
+vec3 light=vec3(.6,.59,.58)+vec3(1.,.96,.9)*.46*key*sh+vec3(.82,.87,1.)*.12*fill+vec3(1.)*.06*rim;
+vec2 g=v_uv*14.6;float fp=max(length(dFdx(g)),length(dFdy(g)));float fw=1.-smoothstep(.35,1.15,fp);
+vec2 g2=v_uv*vec2(3.1,46.);float fp2=max(length(dFdx(g2)),length(dFdy(g2)));
+float grain=(n2(g)-.5)*.028*fw+(n2(g2)-.5)*.012*(1.-smoothstep(.35,1.15,fp2));
+vec3 ivory=vec3(.982,.972,.948)+grain;if(!gl_FrontFacing)ivory*=vec3(.955,.94,.915);
+vec3 base=mix(ivory,v_tint.rgb,v_tint.a);
+vec3 col=pow(base,vec3(2.2))*light;col=pow(col,vec3(1./2.2));
+col=mix(col,u_glowc,clamp(v_glow,0.,1.)*.62);
+vec3 eb=v_b/max(fwidth(v_b),vec3(1e-6));float edge=1.-smoothstep(.4,1.3,min(min(eb.x,eb.y),eb.z));col=mix(col,vec3(.16,.14,.12),edge*u_edge);
+gl_FragColor=vec4(col*u_alpha,u_alpha);}`;
+const SVS = `attribute vec3 a_p;uniform mat4 u_light;void main(){gl_Position=u_light*vec4(a_p,1.);}`;
+const SFS = `precision highp float;void main(){vec4 d=fract(gl_FragCoord.z*vec4(16777216.,65536.,256.,1.));d-=d.xxyz*vec4(0.,1./256.,1./256.,1./256.);gl_FragColor=d*(256./255.);}`;
+const FVS = `attribute vec3 a_p;uniform mat4 u_vp;uniform mat4 u_light;varying vec3 v_sh;varying vec3 v_w;void main(){gl_Position=u_vp*vec4(a_p,1.);v_sh=(u_light*vec4(a_p,1.)).xyz*.5+.5;v_w=a_p;}`;
+const FFS = `#extension GL_OES_standard_derivatives : enable
+precision highp float;varying vec3 v_sh;varying vec3 v_w;uniform vec3 u_c;uniform float u_r;${SHADOW}
+void main(){float s=vis(v_sh,.002,5.);float d=length(v_w.xz-u_c.xz)/u_r;float a=(1.-smoothstep(.15,1.,d));
+float o=(1.-s)*.2*a;gl_FragColor=vec4(vec3(.24,.19,.14)*o,o);}`;
+let ok = !!gl && !!gl.getExtension("OES_standard_derivatives");
+const prog = (vs, fs) => { const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; };
+let PP, SP, FP, buf, fbuf, stex, sfb, SHM = 2048;
+const loc = (p, names) => Object.fromEntries(names.map(n => [n, n.startsWith("a_") ? gl.getAttribLocation(p, n) : gl.getUniformLocation(p, n)]));
+let LP, LS, LF;
+const NOGL = "WebGL is unavailable in this browser, so the paper is not drawn; the log and timeline still run. Restarting the browser usually brings it back.";
+// Build the programs and buffers; again whenever the browser hands back a lost context, which it may
+// take away from a background page or when many pages use the GPU.
+function initGL() { try {
+  if (!ok) throw new Error("WebGL unavailable");
+  PP = prog(VS, FS); SP = prog(SVS, SFS); FP = prog(FVS, FFS);
+  LP = loc(PP, ["a_p", "a_n", "a_uv", "a_tint", "a_glow", "a_b", "a_lb", "u_edge", "u_vp", "u_light", "u_shadow", "u_texel", "u_eye", "u_L", "u_alpha", "u_glowc"]);
+  LS = loc(SP, ["a_p", "u_light"]); LF = loc(FP, ["a_p", "u_vp", "u_light", "u_shadow", "u_texel", "u_c", "u_r"]);
+  buf = gl.createBuffer(); fbuf = gl.createBuffer();
+  stex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, stex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SHM, SHM, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  const rb = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, rb); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, SHM, SHM);
+  sfb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, sfb);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, stex, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+} catch (e) { ok = false; console.error(e); $("note").textContent = NOGL; } }
+initGL();
+$("gl").addEventListener("webglcontextlost", e => { e.preventDefault(); ok = false; $("note").textContent = "The browser took away the 3D view; the paper returns when it gives it back."; });
+$("gl").addEventListener("webglcontextrestored", () => { ok = !!gl.getExtension("OES_standard_derivatives"); $("note").textContent = ""; initGL(); });
+
+function perspective(fovy, aspect, near, far, shift) {
+  const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+  return [f / aspect, 0, 0, 0, 0, f, 0, 0, -shift, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0];
+}
+function lookAt(e, c, u) {
+  const z = norm(sub(e, c)), x = norm(cross(u, z)), y = cross(z, x);
+  return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -(x[0] * e[0] + x[1] * e[1] + x[2] * e[2]), -(y[0] * e[0] + y[1] * e[1] + y[2] * e[2]), -(z[0] * e[0] + z[1] * e[1] + z[2] * e[2]), 1];
+}
+const mul4 = (a, b) => { const o = new Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+
+// ---------------------------------------------------------------- user view controls
+let uyaw = 0, upitch = 0, uzoom = 1, drag = null;
+$("gl").addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY, uyaw, upitch]; $("gl").setPointerCapture(e.pointerId); });
+$("gl").addEventListener("pointermove", e => { if (!drag) return; uyaw = drag[2] - (e.clientX - drag[0]) * 0.006; upitch = clamp(drag[3] + (e.clientY - drag[1]) * 0.005, -0.9, 0.9); });
+for (const ev of ["pointerup", "pointercancel"]) $("gl").addEventListener(ev, () => { drag = null; });
+$("gl").addEventListener("wheel", e => { e.preventDefault(); uzoom = clamp(uzoom * Math.exp(e.deltaY * 0.001), 0.4, 2.5); }, { passive: false });
+$("gl").addEventListener("dblclick", () => { uyaw = 0; upitch = 0; uzoom = 1; });
+
+// ---------------------------------------------------------------- frame
+let W = 0, H = 0, dpr = 1;
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  for (const c of [$("gl"), $("fx")]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+}
+addEventListener("resize", resize); resize();
+// The paper lives in the empty middle of the page: right of the text column, left of the log.
+function stageRect() {
+  if (W > 900) { const c = $("ask").getBoundingClientRect(), l = $("entries").parentElement.getBoundingClientRect();
+    return [Math.max(c.right, $("caption").getBoundingClientRect().right) + 36, 56, l.left - 36, H - 112]; }
+  return [12, $("demos").getBoundingClientRect().bottom + 12, W - 12, $("caption").getBoundingClientRect().top - 8];
+}
+function viewProj(S, t) {
+  const cam = S.cameraAt(t), [x0, y0, x1, y1] = stageRect(), rw = Math.max(80, x1 - x0), rh = Math.max(80, y1 - y0);
+  const fov = 0.62, aspect = W / H, tf = Math.tan(fov / 2);
+  const dist = cam.r / Math.min(tf * aspect * rw / W, tf * rh / H) * 1.02 * uzoom;
+  const yaw = cam.yaw + uyaw, pitch = clamp(cam.pitch + upitch, -0.25, 1.45);
+  const eye = add(cam.target, [dist * Math.cos(pitch) * Math.sin(yaw), dist * Math.sin(pitch), dist * Math.cos(pitch) * Math.cos(yaw)]);
+  const Pm = perspective(fov, aspect, Math.max(0.05, dist * 0.02), dist * 6 + S.all.r * 4, (x0 + x1) / W - 1);
+  Pm[9] = -(1 - (y0 + y1) / H);
+  return { vp: mul4(Pm, lookAt(eye, cam.target, [0, 1, 0])), eye };
+}
+const project = (vp, p) => { const x = vp[0] * p[0] + vp[4] * p[1] + vp[8] * p[2] + vp[12], y = vp[1] * p[0] + vp[5] * p[1] + vp[9] * p[2] + vp[13], w = vp[3] * p[0] + vp[7] * p[1] + vp[11] * p[2] + vp[15];
+  return w <= 0.01 ? null : [(x / w * 0.5 + 0.5) * W, (1 - (y / w * 0.5 + 0.5)) * H, w]; };
+
+function drawPaper(S, polys, vp, eye, alpha, glowc, edge) {
+  let n = 0; for (const p of polys) n += (p.pts.length - 2) * 3;
+  const a = new Float32Array(n * 17); let o = 0;
+  for (const p of polys) {
+    const q = p.pts, m = q.length; for (let i = 1; i < m - 1; i++) {
+      const nn = norm(cross(sub(q[i], q[0]), sub(q[i + 1], q[0])));
+      // barycentric edge distances; an inner diagonal of the fan is pushed away so it draws no line
+      const oy = i + 1 === m - 1 ? 0 : 1, oz = i === 1 ? 0 : 1, bc = [[1, oy, oz], [0, 1 + oy, oz], [0, oy, 1 + oz]];
+      // depth bias: of coincident layers, the one higher in the stack (along this piece's own "up") draws in
+      // front when seen from that side, and behind when seen from the other
+      let lb = 0;
+      if (p.layer) { const ln = p.up ? [0, 1, 0] : scale(nn, p.orient), e = sub(eye, q[0]);
+        lb = (ln[0] * e[0] + ln[1] * e[1] + ln[2] * e[2] > 0 ? 1 : -1) * p.layer; }
+      [0, i, i + 1].forEach((j, r) => { a.set(q[j], o); a.set(nn, o + 3); a[o + 6] = p.uv[j][0]; a[o + 7] = p.uv[j][1]; a.set(p.tint, o + 8); a[o + 11] = p.ta; a[o + 12] = p.glow; a.set(bc[r], o + 13); a[o + 16] = lb; o += 17; });
+    }
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, a, gl.DYNAMIC_DRAW);
+  // shadow pass
+  gl.bindFramebuffer(gl.FRAMEBUFFER, sfb); gl.viewport(0, 0, SHM, SHM); gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.useProgram(SP); gl.uniformMatrix4fv(LS.u_light, false, S.lightM);
+  gl.enableVertexAttribArray(LS.a_p); gl.vertexAttribPointer(LS.a_p, 3, gl.FLOAT, false, 68, 0);
+  if (alpha > 0.02) gl.drawArrays(gl.TRIANGLES, 0, n);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, gl.canvas.width, gl.canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, stex);
+  // floor: only the shadow, so the page's paper shows through
+  gl.useProgram(FP); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.bindBuffer(gl.ARRAY_BUFFER, fbuf); gl.bufferData(gl.ARRAY_BUFFER, S.floor, gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(LF.a_p); gl.vertexAttribPointer(LF.a_p, 3, gl.FLOAT, false, 12, 0);
+  gl.uniformMatrix4fv(LF.u_vp, false, vp); gl.uniformMatrix4fv(LF.u_light, false, S.lightM); gl.uniform1i(LF.u_shadow, 0); gl.uniform1f(LF.u_texel, 1 / SHM);
+  gl.uniform3fv(LF.u_c, S.bboxCat.c); gl.uniform1f(LF.u_r, S.all.r * 1.6); gl.drawArrays(gl.TRIANGLES, 0, 6);
+  // paper
+  gl.enable(gl.DEPTH_TEST); if (alpha < 0.999) gl.enable(gl.BLEND); else gl.disable(gl.BLEND);
+  gl.useProgram(PP); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  const lay = [["a_p", 3, 0], ["a_n", 3, 12], ["a_uv", 2, 24], ["a_tint", 4, 32], ["a_glow", 1, 48], ["a_b", 3, 52], ["a_lb", 1, 64]];
+  for (const [k, s, off] of lay) { gl.enableVertexAttribArray(LP[k]); gl.vertexAttribPointer(LP[k], s, gl.FLOAT, false, 68, off); }
+  gl.uniformMatrix4fv(LP.u_vp, false, vp); gl.uniformMatrix4fv(LP.u_light, false, S.lightM); gl.uniform1i(LP.u_shadow, 0); gl.uniform1f(LP.u_texel, 1 / SHM);
+  gl.uniform3fv(LP.u_eye, eye); gl.uniform3fv(LP.u_L, L); gl.uniform1f(LP.u_alpha, alpha); gl.uniform3fv(LP.u_glowc, glowc); gl.uniform1f(LP.u_edge, edge);
+  if (alpha > 0.02) gl.drawArrays(gl.TRIANGLES, 0, n);
+  for (const [k] of lay) gl.disableVertexAttribArray(LP[k]);
+}
+function glowLine(a, b, color, width, blur, alpha = 1, dash) {
+  if (!a || !b) return; fx.save(); fx.globalAlpha = alpha; fx.strokeStyle = color; fx.lineWidth = width;
+  if (blur * 0.3 >= 0.5) { fx.shadowColor = color; fx.shadowBlur = blur * 0.3; }   // a fainter glow is invisible, and every blur costs a pass
+  if (dash) fx.setLineDash(dash); fx.beginPath(); fx.moveTo(a[0], a[1]); fx.lineTo(b[0], b[1]); fx.stroke(); fx.restore();
+}
+function dot(p, r, color, blur, alpha = 1) { if (!p) return; fx.save(); fx.globalAlpha = alpha; fx.fillStyle = color; if (blur * 0.3 >= 0.5) { fx.shadowColor = color; fx.shadowBlur = blur * 0.3; } fx.beginPath(); fx.arc(p[0], p[1], r, 0, Math.PI * 2); fx.fill(); fx.restore(); }
+
+// ================================================================ page state: the scene, log, caption and timeline
+let S = null, t = 0, playing = true, last = performance.now(), held = false, items = [], shown = -1, capKey = null;
+function show(data, keepTime) {
+  S = setup(data);
+  if (!keepTime) t = 0;
+  $("ticks").innerHTML = S.STAGES.map(s => `<span class="${s.relate ? "r" : ""}" data-id="${s.id}" style="left:${s.a / S.TEND * 100}%">${s.id}</span>`).join("");
+  $("track").setAttribute("aria-valuemax", S.TEND.toFixed(1));
+  const open = new Set(items.filter(li => li.classList.contains("open")).map(li => li.dataset.key));
+  $("entries").innerHTML = S.LOG.map(([tt, k, txt, m, q], i) => `<li data-i="${i}" data-key="${esc(k + txt)}" class="${k}${open.has(k + txt) ? " open" : ""}"${q && S.D.queries?.[q] ? ` data-q="${q}" tabindex="0"` : ""} hidden>
+    <span class="tag" style="--c:${TAG[k][1]}">${TAG[k][0]}</span><span class="txt">${txt}</span><span class="ms">${esc(m || "")}</span>
+    ${q && S.D.queries?.[q] ? `<pre>${esc(S.D.queries[q])}</pre>` : ""}</li>`).join("");
+  items = [...$("entries").children]; shown = -1; capKey = null;
+  const p = data.photo || null;
+  $("refImg").src = p || "";
+}
+$("entries").addEventListener("click", e => { const li = e.target.closest("li[data-q]"); if (li) li.classList.toggle("open"); });
+$("entries").addEventListener("keydown", e => { if (e.key === "Enter") e.target.closest("li[data-q]")?.classList.toggle("open"); });
+function updateLog(t) {
+  let lastOn = -1;
+  items.forEach((li, i) => { const on = S.LOG[i][0] <= t + 1e-6; if (li.hidden === on) li.hidden = !on; if (on) lastOn = i; li.classList.remove("now"); });
+  if (lastOn >= 0) items[lastOn].classList.add("now");
+  if (lastOn !== shown) { shown = lastOn; if (lastOn >= 0) items[lastOn].scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); }
+}
+function updateCaption(t) {
+  const D = S.D, failed = D.failed && held, s = S.stageAt(t);
+  const key = failed ? "failed" : s.id + "|" + s.text();
+  if (key !== capKey) {
+    const c = $("caption"); c.classList.add("out");
+    setTimeout(() => {
+      if (failed) {
+        $("kNum").textContent = "—"; $("kWho").textContent = "stopped · " + D.failed.where; $("kWho").style.setProperty("--c", RELATE);
+        $("cTitle").textContent = "The run stopped"; $("cText").textContent = D.failed.reason; $("cCode").textContent = "";
+      } else {
+        $("kNum").textContent = String(S.STAGES.indexOf(s) + 1).padStart(2, "0");
+        $("kWho").textContent = s.who; $("kWho").style.setProperty("--c", s.c);
+        $("cTitle").textContent = s.title; $("cText").textContent = s.text(); $("cCode").textContent = s.code || "";
+      }
+      c.classList.remove("out");
+    }, capKey ? 260 : 0);
+    capKey = key;
+  }
+  const waiting = held && !D.failed && D.live && !D.finished;
+  $("caption").classList.toggle("waiting", waiting);
+  $("cCount").textContent = waiting ? `working · ${clockOf((performance.now() - liveStart) / 1000)} · ${liveStatus}` : failed ? "" : S.counter(t, s);
+}
+
+// ---------------------------------------------------------------- timeline UI
+function setPlaying(p) { playing = p; $("play").setAttribute("aria-label", p ? "Pause" : "Play");
+  $("playIcon").innerHTML = p ? '<path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/>' : '<path d="M4 2l10 6-10 6z" fill="currentColor"/>'; }
+$("play").addEventListener("click", () => { if (t >= S.TEND) t = 0; setPlaying(!playing); });
+const seek = e => { const r = $("track").getBoundingClientRect(); t = Math.min(S.limit, clamp((e.clientX - r.left) / r.width) * S.TEND); };
+let scrub = false;
+$("track").addEventListener("pointerdown", e => { scrub = true; $("track").setPointerCapture(e.pointerId); seek(e); });
+$("track").addEventListener("pointermove", e => { if (scrub) seek(e); });
+$("track").addEventListener("pointerup", () => { scrub = false; });
+$("track").addEventListener("keydown", e => { if (e.key === "ArrowRight") t = Math.min(S.TEND, S.limit, t + 1); if (e.key === "ArrowLeft") t = Math.max(0, t - 1); });
+addEventListener("keydown", e => { if (e.target.tagName === "INPUT") return; if (e.code === "Space") { e.preventDefault(); if (t >= S.TEND) t = 0; setPlaying(!playing); } });
+
+// ================================================================ composer: demos, prompt, photo, live runs
+const demos = BOOT.demos || {}, names = Object.keys(demos);
+// the composer's photo: a data URL, and the demo it came from (null when it is your own)
+let userPhoto = null, photoDemo = null, demoName = null, run = null, liveStart = 0, liveStatus = "", source = null;
+function setPhotoBox(src) {
+  $("photo").querySelector("img")?.remove(); $("photoHint").hidden = !!src; $("unphoto").hidden = !src;
+  if (src) $("photo").insertAdjacentHTML("afterbegin", `<img alt="Photo" src="${src}">`);
+}
+$("demos").innerHTML = (names.length ? `<span>Demos</span>` + names.map(n => `<button type="button" data-demo="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join("") : "")
+  + `<span class="mode">${BOOT.live ? "or fold any animal live" : "live folding: run the ReFold server"}</span>`
+  + (BOOT.live ? `<button type="button" class="vlmset" id="vlmset" aria-expanded="false" aria-controls="settings">Run settings</button>` : "");
+$("demos").addEventListener("click", e => { const b = e.target.closest("[data-demo]"); if (b) playDemo(b.dataset.demo);
+  if (e.target.closest("#vlmset")) { const open = $("settings").hidden; $("settings").hidden = !open; $("vlmset").setAttribute("aria-expanded", open); } });
+
+// VLM settings: what the page sets wins over the server's .env for runs from this page. Provider and model
+// are remembered in this browser; the token only for this tab's session, and it is sent only to the
+// local ReFold server, which hands it to the run and never writes it down.
+const ENV_VARS = { nebius: ["NEBIUS_API_KEY", "NEBIUS_MODEL", "zai-org/GLM-5.4"], openrouter: ["OPENROUTER_API_KEY", "OPENROUTER_MODEL"], openai: ["OPENAI_API_KEY", "OPENAI_MODEL"] };
+const vlm = (() => { try { return { ...JSON.parse(localStorage.getItem("refold.vlm") || "{}"), api_key: sessionStorage.getItem("refold.vlm.key") || "" }; } catch { return {}; } })();
+function showVlm() {
+  const p = vlm.provider || "", v = ENV_VARS[p];
+  $("vProvider").value = p; $("vModel").value = vlm.model || ""; $("vKey").value = vlm.api_key || "";
+  $("vKey").disabled = !p;
+  $("vModel").placeholder = v ? (v[2] ? `.env, else ${v[2]}` : `.env ${v[1]}`) : ".env";
+  $("vKey").placeholder = v ? `.env ${v[0]}` : "choose a provider";
+  $("vHint").textContent = p
+    ? `Runs from this page use ${$("vProvider").selectedOptions[0].text}${vlm.model ? " · " + vlm.model : ""}. Empty fields come from the server's .env. The token stays in this tab and goes only to the local ReFold server.`
+    : "Runs use the server's .env: SHAPER_VLM_PROVIDER (Nebius when unset) with that provider's token and model. Choose a provider here to override it.";
+}
+function saveVlm() {
+  vlm.provider = $("vProvider").value; vlm.model = $("vModel").value.trim(); vlm.api_key = vlm.provider ? $("vKey").value.trim() : "";
+  try { localStorage.setItem("refold.vlm", JSON.stringify({ provider: vlm.provider, model: vlm.model }));
+        if (vlm.api_key) sessionStorage.setItem("refold.vlm.key", vlm.api_key); else sessionStorage.removeItem("refold.vlm.key"); } catch {}
+  showVlm();
+}
+const vlmRequest = () => ({ provider: vlm.provider || "", model: vlm.model || "", api_key: vlm.provider ? vlm.api_key || "" : "" });
+const paperRequest = () => $("paperGrid").value ? { grid: Number($("paperGrid").value) } : {};
+for (const id of ["vProvider", "vModel", "vKey"]) $(id).addEventListener("change", saveVlm);
+$("vProvider").addEventListener("change", () => { if (!$("vProvider").value) $("vKey").value = ""; saveVlm(); });
+showVlm();
+function playDemo(name) {
+  if (run) return;
+  demoName = name;
+  userPhoto = demos[name].photo || null; photoDemo = userPhoto ? name : null; setPhotoBox(userPhoto);
+  [...$("demos").querySelectorAll("[data-demo]")].forEach(b => b.setAttribute("aria-pressed", b.dataset.demo === name));
+  const data = JSON.parse(JSON.stringify(demos[name])); data.name = name;
+  show(data); setPlaying(true); $("note").textContent = ok ? "" : NOGL;
+  typePrompt(data.prompt?.text || name);
+}
+$("photoFile").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (f.size > 12 * 1024 * 1024) { $("note").textContent = "That photo is larger than 12 MB."; return; }
+  const r = new FileReader();
+  r.onload = () => { userPhoto = r.result; photoDemo = null; setPhotoBox(userPhoto);
+    $("note").textContent = BOOT.live ? "Photo added: the VLM will choose a photo pose and shape the paper; Relate computes its separate tree pose." : "Photo added. A live run needs the ReFold server."; };
+  r.readAsDataURL(f);
+  e.target.value = "";   // so the same file can be chosen again after removing it
+});
+$("unphoto").addEventListener("click", () => {
+  userPhoto = null; photoDemo = null; setPhotoBox(null);
+  $("note").textContent = "Photo removed. A live run will fold without the VLM shaping step.";
+});
+let typing = null;
+function typePrompt(text, then) {
+  clearInterval(typing); const el = $("prompt"); el.value = ""; let i = 0;
+  if (reduced) { el.value = text; then && then(); return; }
+  typing = setInterval(() => { el.value = text.slice(0, ++i); if (i >= text.length) { clearInterval(typing); then && then(); } }, 110);
+}
+function setRunning(r) {
+  run = r; $("go").classList.toggle("stop", !!r); $("goText").textContent = r ? "Stop" : "Fold";
+  $("prompt").disabled = !!r; $("photoFile").disabled = !!r; $("unphoto").disabled = !!r;
+  [...$("demos").querySelectorAll("button")].forEach(b => { b.disabled = !!r; });
+  for (const id of ["vProvider", "vModel", "vKey", "paperGrid"]) $(id).disabled = !!r || (id === "vKey" && !vlm.provider);
+}
+$("ask").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (run) { fetch(`/api/runs/${run}`, { method: "DELETE" }); return; }
+  const v = $("prompt").value.trim().replace(/\s+/g, " ");
+  if (!v) { $("note").textContent = "Type an animal to fold."; return; }
+  const match = names.find(n => (demos[n].prompt?.text || n).toLowerCase() === v.toLowerCase());
+  // the saved demo plays only for its own word and its own photo (or none, if it had none)
+  if (match && (!paperRequest().grid || paperRequest().grid === (demos[match].square_grid || demos[match].grid)) &&
+      (demos[match].photo ? photoDemo === match : !userPhoto)) { playDemo(match); return; }
+  if (!BOOT.live) {
+    $("note").innerHTML = `Folding “${esc(v)}” needs the live pipeline. In <b>hackathon/relate</b> run <b>python -m relate_hybrid.live</b> and open the page it serves.`;
+    return;
+  }
+  startLive(v);
+});
+async function startLive(word) {
+  $("note").textContent = "Starting…";
+  let res, body;
+  try { res = await fetch("/api/runs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt: word, photo: userPhoto, vlm: vlmRequest(), ...paperRequest() }) }); body = await res.json(); }
+  catch (err) { $("note").textContent = "The ReFold server did not answer."; return; }
+  if (!res.ok) { $("note").textContent = body.error || "The run could not start."; return; }
+  demoName = null; [...$("demos").querySelectorAll("[data-demo]")].forEach(b => b.setAttribute("aria-pressed", "false"));
+  const data = { live: true, name: word, prompt: { text: word, model: vlm.model || "" }, liveLog: [] };
+  if (userPhoto) data.photo = userPhoto;
+  setRunning(body.id); liveStart = performance.now(); liveStatus = "starting";
+  $("note").textContent = userPhoto ? "Live: P57 uses the photo for posture and shaping; Relate computes its tree pose alongside it. This can take many minutes."
+                                    : "Live: the VLM, P57, then Relate. This can take several minutes.";
+  show(data); setPlaying(true);
+  source = new EventSource(`/api/runs/${body.id}/events`);
+  source.onmessage = ev => onEvent(data, JSON.parse(ev.data));
+  source.onerror = () => { if (!data.finished) { liveStatus = "connection lost; retrying"; } };
+}
+function onEvent(data, e) {
+  const at = Math.min(t, S.limit);
+  if (e.type === "part") merge(data, e.data);
+  else if (e.type === "status") { liveStatus = e.text; data.liveLog.push({ t: at, who: e.who, text: e.text, real: e.t }); }
+  else if (e.type === "done") { data.finished = true; data.outcome = { ...e, at: null }; finish(false, data.outcome); }
+  else if (e.type === "failed") { data.finished = true; data.failed = { ...e, at }; finish(true, data.outcome); }
+  show(data, true);
+}
+function finish(failed, outcome) { source?.close(); source = null; setRunning(null);
+  $("note").textContent = (failed ? "Live run stopped." : outcome ? outcomeSummary(outcome).title + "." : "Live run finished.") +
+    " Its files stay on the server under out/serve; it is not added to the demos."; }
+
+// ================================================================ main loop
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing && !scrub) { t += dt; if (t >= S.TEND + 30) t = S.TEND + 30; }
+  held = t >= S.limit;
+  if (held) { t = S.limit; if (!S.D.failed && !drag) uyaw += 0.03 * dt; }   // a slow turn while the pipeline works
+  const tt = t, te = Math.min(tt, S.TEND);
+  const { vp, eye } = viewProj(S, tt);
+  const state = S.paperState(te);
+  const alpha = tt < 8 ? 0 : span(tt, 8.1, 9.6);
+  if (ok) drawPaper(S, state.polys, vp, eye, alpha, tt >= S.POSE1 ? [0.72, 0.52, 0.22] : [0.86, 0.36, 0.24],
+    // while the sheet folds it is drawn as plain paper, without outlines; they return on the folded base
+    tt < 27.2 ? 0.12 * (1 - span(tt, 20.6, 21.4)) : 0.36 * span(tt, 27.2, 28.2));
+  S.overlay(tt, vp, state);
+  const k = Math.min(1, tt / S.TEND);
+  $("fill").style.width = k * 100 + "%"; $("knob").style.left = k * 100 + "%";
+  $("clock").textContent = S.D.live && !S.D.finished ? clockOf((now - liveStart) / 1000) : `${te.toFixed(1)} s`;
+  $("track").setAttribute("aria-valuenow", te.toFixed(1));
+  const st = S.stageAt(te);
+  [...$("ticks").children].forEach(x => { x.classList.toggle("on", x.dataset.id === st.id); x.classList.toggle("wait", held && S.waitOn?.id === x.dataset.id && !S.D.failed); });
+  updateLog(tt); updateCaption(te);
+  $("ref").classList.toggle("on", !!S.D.photo && S.withShape && tt > S.POSE1 - 0.3);
+  if (tt >= S.TEND + 30 && playing) setPlaying(false);
+  requestAnimationFrame(frame);
+}
+// #t=25 opens the page paused at 25 s; studio.seek(25) does the same from the console.
+window.studio = { seek(x) { t = clamp(+x, 0, Math.min(S.TEND, S.limit)); setPlaying(false); }, play() { setPlaying(true); }, demo: playDemo };
+if (names.length) playDemo(names[0]);
+else show({ live: true, prompt: { text: "" } });
+if (reduced) t = S.TEND;
+{ const m = location.hash.match(/t=([\d.]+)/); if (m) studio.seek(m[1]); }
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
