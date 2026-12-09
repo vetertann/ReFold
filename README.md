@@ -2,6 +2,12 @@
 
 Type an animal. ReFold designs a crease pattern for it on one uncut square, and then a [Relate](https://relatedb.ai) graph folds that paper itself: in Cypher, it places every face, works out which layer lies on which, and poses each limb. Two folds come bundled: a cat on a 24 × 24 square and a gecko on a 40 × 40 square.
 
+[Watch the ReFold demo (1 min 58 sec)](https://www.youtube.com/watch?v=YcWUsYBn5Mw)
+
+| [Crease graph · 0:47](https://www.youtube.com/watch?v=YcWUsYBn5Mw&t=47s) | [Folded gecko · 1:21](https://www.youtube.com/watch?v=YcWUsYBn5Mw&t=81s) |
+| --- | --- |
+| [![A red graph over the crease lines on the square sheet](docs/media/crease-graph.jpg)](https://www.youtube.com/watch?v=YcWUsYBn5Mw&t=47s) | [![The folded gecko with four splayed feet and a long tail](docs/media/gecko-pose.jpg)](https://www.youtube.com/watch?v=YcWUsYBn5Mw&t=81s) |
+
 ## Origami is graph mathematics
 
 Origami is a field of mathematics and engineering as much as an art, and most of its mathematics is about graphs:
