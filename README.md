@@ -128,7 +128,15 @@ From the project folder, run the setup on macOS or Linux with `uv` installed. It
 .venv/bin/python -m relate_hybrid.live
 ```
 
-Open [the local studio](http://127.0.0.1:8757) and choose **OpenAI**, **OpenRouter** or **Nebius** under **Run settings → Provider**. For OpenAI or OpenRouter, enter the model ID and the corresponding API key, or configure them in `.env`. Nebius defaults to `zai-org/GLM-5.4`. For a run with a photo, choose a model that accepts images. The generator, its shaping tools and the fold animation solver are bundled under `engine/`.
+Open [the local studio](http://127.0.0.1:8757) and choose a provider under **Run settings → Provider**. A text prompt supplies the animal’s branch tree. For photo-guided shaping, a vision-language model (VLM) compares the reference photo with views of the folded paper and proposes edits for P57 to check.
+
+| Provider | Model for photo-guided shaping |
+| --- | --- |
+| Nebius | `zai-org/GLM-5.4` is ReFold’s default and was used for the photo-guided kangaroo demo. |
+| OpenAI | GPT-6.2 Sol (`gpt-6.2-sol`) and GPT-6.2 Astra (`gpt-6.2-astra`) both accept images. Direct use in this release needs a client update to omit the `temperature` parameter. [OpenAI models](https://developers.openai.com/api/docs/models) · [Request requirements](https://developers.openai.com/api/docs/guides/latest-model) |
+| OpenRouter | Choose a chat model with image input, text output, and JSON response support. Enter its full OpenRouter model ID. [Browse image-input models](https://openrouter.ai/models?input_modalities=image&output_modalities=text) |
+
+Enter the provider’s API key in **Run settings** or configure it in `.env`. The generator, shaping tools and fold animation solver are bundled under `engine/`.
 
 Type an animal, optionally add a photo, and watch it fold. With a photo, the VLM may also bend a branch partway along it, as on the gecko's spine; the server turns that tool on for its runs. Each stage streams to the page as soon as it is computed. As soon as the signed crease pattern exists, Relate folds it in a new graph while the VLM keeps shaping. A failure stops the page at that stage, with the reason. The server folds the bundled demos first, so it takes about two minutes to start.
 
