@@ -133,7 +133,7 @@ Open [the local studio](http://127.0.0.1:8757) and choose a provider under **Run
 | Provider | Model for photo-guided shaping |
 | --- | --- |
 | Nebius | `zai-org/GLM-5.4` is ReFold’s default and was used for the photo-guided kangaroo demo. |
-| OpenAI | Choose **OpenAI** and enter `gpt-6.2-sol` or `gpt-6.2-astra` as the model ID. ReFold omits `temperature` automatically for both. Offline tests cover text and photo requests. A full fold with these models is still unverified. [OpenAI models](https://developers.openai.com/api/docs/models) · [Request requirements](https://developers.openai.com/api/docs/guides/latest-model) |
+| OpenAI | Choose **OpenAI** and enter `gpt-6.2-sol` or `gpt-6.2-astra` as the model ID. ReFold omits `temperature` automatically for both. Both models returned a pose description in a live test with the kangaroo reference image. A full fold with these models is still unverified. [OpenAI models](https://developers.openai.com/api/docs/models) · [Request requirements](https://developers.openai.com/api/docs/guides/latest-model) |
 | OpenRouter | Choose a chat model with image input, text output, and JSON response support. Enter its full OpenRouter model ID. [Browse image-input models](https://openrouter.ai/models?input_modalities=image&output_modalities=text) |
 
 Enter the provider’s API key in **Run settings** or configure it in `.env`. The generator, shaping tools and fold animation solver are bundled under `engine/`.
