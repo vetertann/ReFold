@@ -440,16 +440,18 @@ def _provider_settings():
     return model, base, key, timeout_cap, max_tokens
 
 
-def _request_model(messages, *, settings, deadline, response_format=None):
-    model, base, key, timeout_cap, max_tokens = settings
+def _request_body(messages, *, settings, response_format=None):
+    """Build the provider payload shared by transport and saved tree requests."""
+    model, base, _, _, max_tokens = settings
     body = {'model': model, 'temperature': 0.0, 'max_tokens': max_tokens,
             'response_format': response_format or {'type': 'json_object'},
             'messages': messages}
     if urllib.parse.urlsplit(base).hostname == 'api.openai.com':
-        # OpenAI's chat models take max_completion_tokens; its reasoning models accept only the
-        # default temperature. (Written to OpenAI's documented API; not yet tried against it.)
+        # OpenAI uses max_completion_tokens. Reasoning models, including Sol and Astra,
+        # require the default temperature, so omit that setting.
         body['max_completion_tokens'] = body.pop('max_tokens')
-        if model.startswith(('o1', 'o3', 'o4', 'gpt-5')):
+        if model.startswith(('o1', 'o3', 'o4', 'gpt-5')) or any(
+                same_model(name, model) for name in ('gpt-6.2-sol', 'gpt-6.2-astra')):
             del body['temperature']
     if model == 'zai-org/GLM-5.4':
         effort = os.environ.get('SHAPER_VLM_REASONING_EFFORT')
@@ -460,6 +462,12 @@ def _request_model(messages, *, settings, deadline, response_format=None):
     # Recover the established visual shaper's bounded non-thinking settings.
     if 'nemotron' in model.lower():
         body['chat_template_kwargs'] = {'enable_thinking': False}
+    return body
+
+
+def _request_model(messages, *, settings, deadline, response_format=None):
+    model, base, key, timeout_cap, _ = settings
+    body = _request_body(messages, settings=settings, response_format=response_format)
     timeout = min(timeout_cap, deadline - time.monotonic())
     if timeout <= 0:
         raise ShaperVLMError('Shaper reached the shared deadline.', model=model)

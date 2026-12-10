@@ -207,17 +207,18 @@ def generate_prompt_tree(prompt, *, grid, grid_scale, deadline, output):
             settings = client._provider_settings()
         except client.ShaperVLMError as error:
             raise PromptTreeError(str(error)) from None
-        model, _, _, _, max_tokens = settings
+        model = settings[0]
         report['model'] = model
-        body = dict(model=model, temperature=0., max_tokens=max_tokens,
-            response_format={'type': 'json_object'}, messages=[
-                {'role': 'system', 'content': SYSTEM_PROMPT + (
-                    '\nAt grid scale 1, every semantic length must be a positive integer length.'
-                    if grid_scale == 1 else '')},
-                {'role': 'user', 'content': json.dumps(payload, ensure_ascii=False,
-                    allow_nan=False, separators=(',', ':'))}])
-        if 'nemotron' in model.lower():
-            body['chat_template_kwargs'] = {'enable_thinking': False}
+        messages = [
+            {'role': 'system', 'content': SYSTEM_PROMPT + (
+                '\nAt grid scale 1, every semantic length must be a positive integer length.'
+                if grid_scale == 1 else '')},
+            {'role': 'user', 'content': json.dumps(payload, ensure_ascii=False,
+                allow_nan=False, separators=(',', ':'))}]
+        try:
+            body = client._request_body(messages, settings=settings)
+        except client.ShaperVLMError as error:
+            raise PromptTreeError(str(error)) from None
         _write(output/'request.json', body)
         report['artifacts']['request'] = 'request.json'
         report['attempts'] = []
@@ -278,9 +279,10 @@ def generate_prompt_tree(prompt, *, grid, grid_scale, deadline, output):
                     'Do not round or change '
                     'an explicit requested length: if it is incompatible with the grid, report that requirement '
                     'in unrepresented_parts instead. No other repairs or simplifications are allowed.'))
-            correction_body = {**body, 'messages': [*body['messages'],
+            correction_body = client._request_body([*body['messages'],
                 dict(role='assistant', content=content),
-                dict(role='user', content=json.dumps(feedback, ensure_ascii=False, allow_nan=False))]}
+                dict(role='user', content=json.dumps(feedback, ensure_ascii=False, allow_nan=False))],
+                settings=settings)
             _write(output/'correction-request.json', correction_body)
             report['artifacts']['correction_request'] = 'correction-request.json'
             corrected, _ = request_proposal(correction_body['messages'], turn=2,
